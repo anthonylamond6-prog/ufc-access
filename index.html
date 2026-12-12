@@ -1077,6 +1077,48 @@ function hero3d(){
     const s=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xfff3e6,blending:T.AdditiveBlending,depthWrite:false,transparent:true,fog:false,toneMapped:false}));s.scale.setScalar(1.5);s.position.copy(from);scene.add(s);
   }
 
+  // --- light show: moving heads sweep the arena; a walkout burst plays when the page opens and when the stream goes live ---
+  // flashes stay under 2 per second (photosensitivity safe); people who ask for reduced motion get the still arena instead
+  const showCols=[new T.Color(0xff2a30),new T.Color(0xfff2e6),new T.Color(0xe8b64c),new T.Color(0xff6a2a)];
+  const heads=[],HN=small?4:8,HL=22;
+  const headGeo=new T.ConeGeometry(HL*.085,HL,24,1,true);headGeo.translate(0,-HL/2,0);
+  const headFrag=`uniform float uO;uniform vec3 uC;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){float f=pow(abs(dot(vN,vV)),2.);float a=uO*f*(.3+.7*pow(vUv.y,1.6));gl_FragColor=vec4(uC*a,1.);}`;
+  for(let i=0;i<HN;i++){
+    const a=i/HN*Math.PI*2+Math.PI/HN,pos=new T.Vector3(Math.sin(a)*8.6,9.6,Math.cos(a)*8.6);
+    const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{uO:{value:0},uC:{value:new T.Color(1,1,1)}},vertexShader:beamMat.vertexShader,fragmentShader:headFrag});
+    const m=new T.Mesh(headGeo,mat);m.position.copy(pos);m.frustumCulled=false;scene.add(m);
+    const g=new T.Sprite(new T.SpriteMaterial({map:glowT,color:0xffffff,blending:T.AdditiveBlending,depthWrite:false,transparent:true,fog:false,toneMapped:false,opacity:0}));g.scale.setScalar(1.3);g.position.copy(pos);scene.add(g);
+    heads.push({m,mat,g,pos,dir:new T.Vector3(0,-1,0)});
+  }
+  let showT=0,burst=-99,opened=false;
+  addEventListener('ua:live',()=>{burst=showT});
+  const aim=new T.Vector3(),down=new T.Vector3(0,-1,0),keyBase=key.intensity,redBase=[redL.intensity,redR.intensity];
+  env.tick.push((dt,t)=>{
+    t=Math.max(0,t);showT=t;
+    if(!opened&&t>1.6){opened=true;burst=t}
+    const b=t-burst,inBurst=b>=0&&b<7,phase=Math.floor(t/9)%4,fade=Math.min(1,Math.max(0,(t-1.2)/1.5));
+    heads.forEach((h,i)=>{
+      const k=i/HN*Math.PI*2;let x,y,z,col,o;
+      if(inBurst){const sp=2.2;x=Math.sin(k+b*sp)*9;z=Math.cos(k+b*sp)*9;y=1.5+Math.sin(b*2+i)*2;col=showCols[(i+Math.floor(b*1.5))%2?0:1];o=.17*(.55+.45*Math.max(0,Math.sin(b*Math.PI*2*1.5+i*.8)))}
+      else if(phase===0){const w=Math.sin(t*.5+i*.7);x=Math.sin(k)*(9+w*4);z=Math.cos(k)*(9+w*4);y=1+(w+1)*2.5;col=showCols[i%2?0:1];o=.11}
+      else if(phase===1){const w=t*.35+(i%2?1.2:-1.2);x=Math.sin(w+k*.5)*11;z=Math.cos(w+k*.5)*11;y=3;col=showCols[i%3===0?2:0];o=.1}
+      else if(phase===2){x=Math.sin(t*.8+k)*1.2;z=Math.cos(t*.8+k)*1.2;y=0;col=showCols[1];o=.13}
+      else{const w=t*.6+k;x=Math.sin(w)*7;z=Math.cos(w*1.3)*7;y=2;col=showCols[((i+Math.floor(t*.7))%4+4)%4];o=.1}
+      aim.set(x,y,z).sub(h.pos).normalize();
+      h.dir.lerp(aim,inBurst?.16:.045).normalize();
+      h.m.quaternion.setFromUnitVectors(down,h.dir);
+      h.mat.uniforms.uC.value.lerp(col,.07);
+      const target=o*3*fade*(small?.85:1);
+      h.mat.uniforms.uO.value+=(target-h.mat.uniforms.uO.value)*.1;
+      h.g.material.color.copy(h.mat.uniforms.uC.value);h.g.material.opacity=Math.min(1,h.mat.uniforms.uO.value*4);
+    });
+    // house lights dip for the walkout, red washes pulse, then the octagon lights come back up
+    const dip=inBurst?(b<5?.3:.3+(b-5)/2*.7):1;
+    key.intensity+=(keyBase*dip-key.intensity)*.12;
+    const wash=inBurst?2.4*(.55+.45*Math.max(0,Math.sin(b*Math.PI*2*1.25))):1;
+    redL.intensity+=(redBase[0]*wash-redL.intensity)*.2;redR.intensity+=(redBase[1]*wash-redR.intensity)*.2;
+  });
+
   // dust in the light
   const P=small?140:280,pos=new Float32Array(P*3),spd=new Float32Array(P);
   for(let i=0;i<P;i++){const a=Math.random()*6.283,d=Math.sqrt(Math.random())*(R+2);pos[i*3]=Math.sin(a)*d;pos[i*3+1]=Math.random()*9;pos[i*3+2]=Math.cos(a)*d;spd[i]=.002+Math.random()*.006}
@@ -1089,7 +1131,7 @@ function hero3d(){
     if(level>1)return;fpsN++;fpsT+=dt;
     if(fpsN>=90){const ms=fpsT/fpsN*1000;fpsN=0;fpsT=0;
       if(ms>30&&level===0){level=1;r.setPixelRatio(1);if(crowd)crowd.count=Math.floor(CN*.6);if(flashes)flashes.visible=false}
-      else if(ms>30&&level===1){level=2;key.castShadow=false;beams.forEach(b=>b.visible=false);if(crowd)crowd.count=Math.floor(CN*.4)}
+      else if(ms>30&&level===1){level=2;key.castShadow=false;beams.forEach(b=>b.visible=false);heads.forEach(h=>{h.m.visible=false;h.g.visible=false});if(crowd)crowd.count=Math.floor(CN*.4)}
       else if(ms<=30)level=2;}
   };
   let lastT=0;
@@ -1238,6 +1280,7 @@ function lock(fromPreview){
 setInterval(()=>{if(locked()&&mux&&(!mux.paused||!mux.muted))silence()},500);
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('play',()=>{if(!locked()&&mux)mux.play()})}catch(e){}
 function setLive(on){
+  if(on&&!live)dispatchEvent(new Event('ua:live')); // arena light show greets the stream
   live=on;player.classList.toggle('is-live',on);
   if(!on)playing=false;
 }
