@@ -125,6 +125,7 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
 .w-feed{position:absolute;inset:0;transition:filter .9s ease,transform .9s ease}
 .w-feed canvas{width:100%;height:100%;display:block}
 .w-feed mux-player{position:absolute;inset:0;width:100%;height:100%;--media-object-fit:contain}
+.w-player:not(.is-live) mux-player{opacity:0;pointer-events:none}
 .w-player.locked .w-feed{filter:blur(18px) brightness(.45) saturate(.7);transform:scale(1.06);pointer-events:none}
 .w-live{position:absolute;top:14px;left:14px;display:none;align-items:center;gap:8px;background:var(--red);padding:5px 11px;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;z-index:3}
 .w-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
@@ -1065,7 +1066,7 @@ const CONFIG={
   price:'£2.50',
   previewSeconds:60,
   paymentLink:'https://buy.stripe.com/bJe14meHi1BQgTo1UD28800',
-  muxPlaybackId:'',          // your Mux live stream's PUBLIC playback ID (never the stream key)
+  muxPlaybackId:'9wGay1CgYmlA00Tc1bf8xrAWTcp1wabM028GkY800QiCig',   // PUBLIC playback ID (never the stream key)
   opensEarly:15*60e3          // party room opens 15 minutes before the first fight
 };
 const qs=new URLSearchParams(location.search);
@@ -1140,7 +1141,7 @@ function makeMux(){
   if(mux)mux.remove();
   mux=document.createElement('mux-player');
   mux.setAttribute('playback-id',CONFIG.muxPlaybackId);
-  mux.setAttribute('stream-type','ll-live');
+  mux.setAttribute('stream-type','live');
   mux.setAttribute('autoplay','muted');mux.setAttribute('muted','');mux.setAttribute('playsinline','');
   mux.setAttribute('accent-color','#e3262d');
   mux.setAttribute('metadata-video-title',`${ev.n}: ${ev.h} watch party`);
@@ -1156,7 +1157,7 @@ if(CONFIG.muxPlaybackId){
   const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@mux/mux-player@3.1.0/dist/mux-player.js';document.head.appendChild(sc);
   $('feed').remove();makeMux();
   // keep checking for the stream while we're not live yet
-  setInterval(()=>{if(!live&&!document.hidden&&Date.now()>opens-30*60e3&&Date.now()<evEnd)makeMux()},20000);
+  setInterval(()=>{if(!live&&!document.hidden&&Date.now()<evEnd)makeMux()},20000);
 }else{
   // stand-in picture until a playback ID is added
   const cv=$('feed'),g=cv.getContext('2d');
