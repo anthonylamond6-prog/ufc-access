@@ -182,6 +182,8 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
 .w-card li::before{content:"";flex:none;width:11px;height:11px;margin-top:6px;background:var(--red);clip-path:var(--oct)}
 .w-card .btn{width:100%}
 .w-note{margin-top:10px;font-size:14px;color:#f0b9b6;min-height:1.4em}
+.w-month{display:block;margin-top:10px;color:var(--gold);font:600 15px Barlow,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.w-month:hover{color:#fff}
 .w-auto{margin:12px 0 0!important;font-size:15px;color:var(--ink)!important}
 .w-auto b{color:var(--gold);font-variant-numeric:tabular-nums}
 .w-auto button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px;font:inherit}
@@ -307,6 +309,7 @@ body.has-sticky footer{padding-bottom:84px}
               <li>Apple Pay, Google Pay or card, through Stripe</li>
             </ul>
             <a class="btn payLink" id="payBtn" href="#">Pay £2.50 to watch live</a>
+            <a class="w-month monthLink" href="#">Or every fight night for £7.99 a month</a>
             <p class="w-auto" id="autoGo" hidden>Taking you to secure checkout in <b id="autoN">5</b>… <button type="button" id="autoStay">Stay here</button></p>
             <div class="w-note" id="payNote" role="status"></div>
             <button class="w-restore" id="restoreBtn" type="button" aria-expanded="false" aria-controls="rest">Already paid on another device?</button>
@@ -651,12 +654,12 @@ body.has-sticky footer{padding-bottom:84px}
       <div class="plan best rv">
         <span class="tg">Best value</span>
         <h3>Monthly</h3>
-        <div class="price">£12<small>per month</small></div>
-        <ul><li>Every UFC watch party that month</li><li>Numbered events and Fight Nights</li><li>Live party chat</li><li>Cancel any time</li></ul>
-        <a class="btn" href="#">Go monthly</a>
+        <div class="price">£7.99<small>per month</small></div>
+        <ul><li>Every UFC watch party that month</li><li>Numbered events and Fight Nights</li><li>Live party chat</li><li>About 4 fight nights, cheaper than paying each time</li><li>Cancel any time</li></ul>
+        <a class="btn monthLink" href="#">Go monthly · £7.99</a>
       </div>
     </div>
-    <p class="note">Monthly price is a sample. Tonight's £2.50 pass is bought on the watch page after a free 60-second preview.</p>
+    <p class="note">Discount code? Enter it at checkout. The monthly pass renews each month until you cancel and unlocks the device you pay on.</p>
   </div>
 </section>
 
@@ -1157,6 +1160,7 @@ const CONFIG={
   price:'£2.50',
   previewSeconds:60,
   paymentLink:'https://buy.stripe.com/bJe14meHi1BQgTo1UD28800',
+  monthlyLink:'https://buy.stripe.com/fZu7sKdDe94igTo1UD28801',   // £7.99/month subscription
   muxPlaybackId:'9wGay1CgYmlA00Tc1bf8xrAWTcp1wabM028GkY800QiCig',   // PUBLIC playback ID (never the stream key)
   chatHandle:'ufcaccess1',    // Chatango group name
   chatId:'cid0020000458095545710', // from Chatango's embed code
@@ -1175,7 +1179,9 @@ const KEY_USED='ua_preview_'+ev.n.replace(/\W+/g,'')+'_'+ev.first.slice(0,10),KE
 
 // back from Stripe checkout: remember this device until the event ends
 {const sid=qs.get('session_id');
- if(sid&&/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)){store.set(KEY_PASS,String(evEnd));store.set('ua_session',sid)}
+ if(sid&&/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)){
+   const monthly=qs.get('plan')==='monthly';
+   store.set(KEY_PASS,String(monthly?Math.max(evEnd,Date.now()+31*864e5):evEnd));store.set('ua_session',sid);store.set('ua_plan',monthly?'monthly':'night')}
  if(sid)history.replaceState(null,'',location.pathname+location.hash)}
 const hasPass=()=>{const p=Number(store.get(KEY_PASS));return !!p&&Date.now()<p};
 
@@ -1202,7 +1208,8 @@ function openChat(){
 function setPaid(){
   openChat();
   player.classList.remove('locked');player.classList.add('paid');bar.classList.add('paid');
-  $('barOkT').textContent=`You're in for the whole night, however late it runs. Unlocked on this device until ${fD.format(new Date(evEnd))}, ${fT.format(new Date(evEnd))}`;
+  const until=Number(store.get(KEY_PASS))||evEnd;
+  $('barOkT').textContent=store.get('ua_plan')==='monthly'?`Monthly pass active. Every fight night on this device until ${fD.format(new Date(until))}`:`You're in for the whole night, however late it runs. Unlocked on this device until ${fD.format(new Date(until))}, ${fT.format(new Date(until))}`;
   if(mux)try{mux.play()}catch(e){}
 }
 const locked=()=>player.classList.contains('locked');
@@ -1307,6 +1314,7 @@ if(CONFIG.muxPlaybackId){
 $('soundBtn').addEventListener('click',()=>{if(mux){mux.muted=false;try{mux.play()}catch(e){}}player.classList.remove('muted')});
 $('autoStay').addEventListener('click',()=>{stopAuto();$('payBtn').focus()});
 document.querySelectorAll('.payLink').forEach(a=>a.addEventListener('click',()=>{clearTimeout(autoT);store.set(KEY_AUTO,'1')}));
+document.querySelectorAll('.monthLink').forEach(a=>{a.href=CONFIG.monthlyLink;a.addEventListener('click',()=>{clearTimeout(autoT);store.set(KEY_AUTO,'1')})});
 $('restoreBtn').addEventListener('click',()=>{if(autoT)stopAuto();const r=$('rest'),open=!r.classList.contains('open');r.classList.toggle('open',open);$('restoreBtn').setAttribute('aria-expanded',open);if(open)$('email').focus()});
 $('rest').addEventListener('submit',e=>{e.preventDefault();$('payNote').textContent='Restoring by email is coming soon. For now, contact UFC Access with your Stripe receipt and we\'ll sort it.'});
 $('wall').addEventListener('keydown',e=>{
