@@ -130,6 +130,7 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
 .w-live{position:absolute;top:14px;left:14px;display:none;align-items:center;gap:8px;background:var(--red);padding:5px 11px;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;z-index:3}
 .w-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
 .w-player.is-live .w-live{display:flex}
+.w-player.locked .w-live{display:none}
 @keyframes blink{50%{opacity:.25}}
 .w-prev{position:absolute;top:14px;right:14px;z-index:3;display:none;align-items:center;gap:10px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);padding:5px 12px 5px 7px;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .w-player.is-live:not(.paid):not(.locked) .w-prev{display:flex}
@@ -165,6 +166,9 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
 .w-card li::before{content:"";flex:none;width:11px;height:11px;margin-top:6px;background:var(--red);clip-path:var(--oct)}
 .w-card .btn{width:100%}
 .w-note{margin-top:10px;font-size:14px;color:#f0b9b6;min-height:1.4em}
+.w-auto{margin:12px 0 0!important;font-size:15px;color:var(--ink)!important}
+.w-auto b{color:var(--gold);font-variant-numeric:tabular-nums}
+.w-auto button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px;font:inherit}
 .w-restore{display:block;margin:6px auto 0;background:none;border:0;color:var(--mute);font:500 15px Barlow,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
 .w-restore:hover{color:var(--ink)}
 .w-rest{display:none;margin-top:8px;text-align:left}
@@ -240,6 +244,7 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
               <li>Apple Pay, Google Pay or card, through Stripe</li>
             </ul>
             <a class="btn payLink" id="payBtn" href="#">Pay £2.50 to watch live</a>
+            <p class="w-auto" id="autoGo" hidden>Taking you to secure checkout in <b id="autoN">5</b>… <button type="button" id="autoStay">Stay here</button></p>
             <div class="w-note" id="payNote" role="status"></div>
             <button class="w-restore" id="restoreBtn" type="button" aria-expanded="false" aria-controls="rest">Already paid on another device?</button>
             <form class="w-rest" id="rest">
@@ -1096,28 +1101,46 @@ function setPaid(){
   $('barOkT').textContent=`You're in. This device is unlocked until ${fT.format(new Date(evEnd))} UK time`;
   if(mux)try{mux.play()}catch(e){}
 }
-function lock(){
-  if(player.classList.contains('locked'))return;
+const locked=()=>player.classList.contains('locked');
+// cut the sound and stop the picture: mute first, then pause
+function silence(){if(!mux)return;try{mux.muted=true}catch(e){}try{mux.pause()}catch(e){}}
+const KEY_AUTO='ua_autopay_'+KEY_USED.slice(11);
+let autoT=null;
+function stopAuto(){clearTimeout(autoT);autoT=null;$('autoGo').hidden=true;store.set(KEY_AUTO,'1')}
+// take them to Stripe after a 5 second countdown, once per device per event
+function autoCheckout(){
+  if(store.get(KEY_AUTO)||!CONFIG.paymentLink)return;
+  let n=5;$('autoGo').hidden=false;
+  const step=()=>{if(n<=0){store.set(KEY_AUTO,'1');$('payNote').textContent='Opening secure Stripe checkout…';location.assign(CONFIG.paymentLink);return}
+    $('autoN').textContent=n;n--;autoT=setTimeout(step,1000)};
+  step();
+}
+function lock(fromPreview){
+  if(locked())return;
   player.classList.add('locked');$('feedBox').setAttribute('aria-hidden','true');
-  if(mux)try{mux.pause()}catch(e){}
+  silence();
   $('barMsg').innerHTML='<b>Free preview over.</b> £2.50 unlocks the rest of the night.';
   setTimeout(()=>$('payBtn').focus({preventScroll:true}),400);
+  if(fromPreview)autoCheckout();
 }
+// nothing may restart the stream while locked (player keys, headphone buttons, media keys)
+setInterval(()=>{if(locked()&&mux&&(!mux.paused||!mux.muted))silence()},500);
+if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('play',()=>{if(!locked()&&mux)mux.play()})}catch(e){}
 function setLive(on){
   live=on;player.classList.toggle('is-live',on);
   if(!on)playing=false;
 }
 
 // preview only counts while the stream is actually live and playing on screen
-function tick(now){
-  const dt=Math.min(1,(now-last)/1000);last=now;
+function tick(){
+  const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;
   if(live&&playing&&!document.hidden&&!paid()&&!player.classList.contains('locked')){
-    used+=dt;if(Math.floor(used*2)%4===0)store.set(KEY_USED,used.toFixed(1));
+    used+=dt;store.set(KEY_USED,used.toFixed(1));
     const left=CONFIG.previewSeconds-used;
     prevT.textContent=fmt(left);ring.style.strokeDashoffset=String(75.4*(1-Math.max(0,left)/CONFIG.previewSeconds));
-    if(left<=0){store.set(KEY_USED,String(CONFIG.previewSeconds));lock()}
+    if(left<=0){store.set(KEY_USED,String(CONFIG.previewSeconds));lock(true)}
   }
-  requestAnimationFrame(tick);
+  
 }
 
 // "goes live in" panel before the stream starts
@@ -1146,7 +1169,8 @@ function makeMux(){
   mux.setAttribute('accent-color','#e3262d');
   mux.setAttribute('metadata-video-title',`${ev.n}: ${ev.h} watch party`);
   box.appendChild(mux);
-  mux.addEventListener('playing',()=>{setLive(true);playing=true;box.removeAttribute('aria-hidden');player.classList.toggle('muted',!!mux.muted)});
+  mux.addEventListener('playing',()=>{setLive(true);if(locked()){silence();return}playing=true;box.removeAttribute('aria-hidden');player.classList.toggle('muted',!!mux.muted)});
+  mux.addEventListener('play',()=>{if(locked())silence()});
   mux.addEventListener('pause',()=>{playing=false});
   mux.addEventListener('waiting',()=>{playing=false});
   mux.addEventListener('volumechange',()=>player.classList.toggle('muted',!!mux.muted));
@@ -1175,7 +1199,9 @@ if(CONFIG.muxPlaybackId){
 }
 
 $('soundBtn').addEventListener('click',()=>{if(mux){mux.muted=false;try{mux.play()}catch(e){}}player.classList.remove('muted')});
-$('restoreBtn').addEventListener('click',()=>{const r=$('rest'),open=!r.classList.contains('open');r.classList.toggle('open',open);$('restoreBtn').setAttribute('aria-expanded',open);if(open)$('email').focus()});
+$('autoStay').addEventListener('click',()=>{stopAuto();$('payBtn').focus()});
+document.querySelectorAll('.payLink').forEach(a=>a.addEventListener('click',()=>{clearTimeout(autoT);store.set(KEY_AUTO,'1')}));
+$('restoreBtn').addEventListener('click',()=>{if(autoT)stopAuto();const r=$('rest'),open=!r.classList.contains('open');r.classList.toggle('open',open);$('restoreBtn').setAttribute('aria-expanded',open);if(open)$('email').focus()});
 $('rest').addEventListener('submit',e=>{e.preventDefault();$('payNote').textContent='Restoring by email is coming soon. For now, contact UFC Access with your Stripe receipt and we\'ll sort it.'});
 $('wall').addEventListener('keydown',e=>{
   if(e.key!=='Tab'||!player.classList.contains('locked'))return;
@@ -1187,7 +1213,7 @@ $('wall').addEventListener('keydown',e=>{
 if(hasPass())setPaid();
 else if(used>=CONFIG.previewSeconds){prevT.textContent='0:00';ring.style.strokeDashoffset='75.4';lock()}
 else{prevT.textContent=fmt(CONFIG.previewSeconds-used);ring.style.strokeDashoffset=String(75.4*used/CONFIG.previewSeconds)}
-offPanel();setInterval(offPanel,1000);requestAnimationFrame(tick);
+offPanel();setInterval(offPanel,1000);last=performance.now();setInterval(tick,250);
 }
 }
 </script>
