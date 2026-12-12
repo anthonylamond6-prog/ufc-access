@@ -49,6 +49,17 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<!-- PostHog visitor stats (EU servers). No cookies: memory only, so no consent banner needed. -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_nq3QY8v8FbKkLJYqFz9qgATji3eAnTEoFF33LMHZ57Db',{
+  api_host:'https://eu.i.posthog.com',
+  persistence:'memory',person_profiles:'identified_only',
+  capture_pageview:true,capture_pageleave:true,disable_session_recording:true,
+  // never send the Stripe checkout id
+  before_send:function(ev){try{var pr=ev&&ev.properties;if(pr)['$current_url','$referrer','$initial_current_url'].forEach(function(k){if(typeof pr[k]==='string')pr[k]=pr[k].replace(/([?&])session_id=[^&#]*&?/,'$1').replace(/[?&]$/,'')})}catch(x){}return ev}
+});
+</script>
 </head>
 <body>
 <div class="stage" id="stage" aria-hidden="true">
@@ -1246,13 +1257,15 @@ const KEY_USED='ua_preview_'+ev.n.replace(/\W+/g,'')+'_'+ev.first.slice(0,10),KE
    const monthly=qs.get('plan')==='monthly';
    store.set(KEY_PASS,String(monthly?Math.max(evEnd,Date.now()+31*864e5):evEnd));store.set('ua_session',sid);store.set('ua_plan',monthly?'monthly':'night')}
  if(sid)history.replaceState(null,'',location.pathname+location.hash)}
+function track(e,p){try{if(window.posthog&&posthog.capture)posthog.capture(e,Object.assign({event_name:ev.n},p||{}))}catch(x){}}
+{const sid=qs.get('session_id');if(sid&&/^cs_(live|test)_/.test(sid))track('pass_unlocked',{plan:qs.get('plan')==='monthly'?'monthly':'night',test:sid.startsWith('cs_test_')})}
 const hasPass=()=>{const p=Number(store.get(KEY_PASS));return !!p&&Date.now()<p};
 
 let used=Number(store.get(KEY_USED)||0),live=false,playing=false,last=performance.now();
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const paid=()=>player.classList.contains('paid');
 
-document.querySelectorAll('.payLink').forEach(a=>{a.href=CONFIG.paymentLink;a.addEventListener('click',()=>{$('payNote').textContent='Opening secure Stripe checkout…'})});
+document.querySelectorAll('.payLink').forEach(a=>{a.href=CONFIG.paymentLink;a.addEventListener('click',()=>{$('payNote').textContent='Opening secure Stripe checkout…';track('checkout_opened',{plan:'night',auto:false,button:(a.textContent||'').trim().slice(0,40)})})});
 $('payBtn').textContent='Pay '+CONFIG.price+' to watch live';$('price').textContent=CONFIG.price;
 
 // live chat (Chatango), only for pass holders
@@ -1285,12 +1298,13 @@ function stopAuto(){clearTimeout(autoT);autoT=null;$('autoGo').hidden=true;store
 function autoCheckout(){
   if(store.get(KEY_AUTO)||!CONFIG.paymentLink)return;
   let n=5;$('autoGo').hidden=false;
-  const step=()=>{if(n<=0){store.set(KEY_AUTO,'1');$('payNote').textContent='Opening secure Stripe checkout…';location.assign(CONFIG.paymentLink);return}
+  const step=()=>{if(n<=0){store.set(KEY_AUTO,'1');$('payNote').textContent='Opening secure Stripe checkout…';track('checkout_opened',{plan:'night',auto:true});setTimeout(()=>location.assign(CONFIG.paymentLink),150);return}
     $('autoN').textContent=n;n--;autoT=setTimeout(step,1000)};
   step();
 }
 function lock(fromPreview){
   if(locked())return;
+  if(fromPreview)track('paywall_hit');
   player.classList.add('locked');$('feedBox').setAttribute('aria-hidden','true');
   silence();
   $('barMsg').innerHTML='<b>Free preview over.</b> £2 unlocks the rest of the night.';
@@ -1301,15 +1315,19 @@ function lock(fromPreview){
 setInterval(()=>{if(locked()&&mux&&(!mux.paused||!mux.muted))silence()},500);
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('play',()=>{if(!locked()&&mux)mux.play()})}catch(e){}
 function setLive(on){
-  if(on&&!live)dispatchEvent(new Event('ua:live')); // arena light show greets the stream
+  if(on&&!live){dispatchEvent(new Event('ua:live'));track('stream_live_seen',{paid:paid()})} // arena light show greets the stream
   live=on;player.classList.toggle('is-live',on);
   if(!on)playing=false;
 }
 
 // preview only counts while the stream is actually live and playing on screen
+let prevStarted=false,beat=0;
+// 'watching' heartbeat once a minute, so the admin page can count people watching right now
+setInterval(()=>{if(live&&playing&&!document.hidden)track('watching',{paid:paid()})},60e3);
 function tick(){
   const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;
   if(live&&playing&&!document.hidden&&!paid()&&!player.classList.contains('locked')){
+    if(!prevStarted){prevStarted=true;track('preview_started',{seconds_used:Math.round(used)})}
     used+=dt;store.set(KEY_USED,used.toFixed(1));
     const left=CONFIG.previewSeconds-used;
     prevT.textContent=fmt(left);ring.style.strokeDashoffset=String(75.4*(1-Math.max(0,left)/CONFIG.previewSeconds));
@@ -1399,9 +1417,9 @@ if(CONFIG.muxPlaybackId){
 }
 
 $('soundBtn').addEventListener('click',()=>{if(mux){mux.muted=false;try{mux.play()}catch(e){}}player.classList.remove('muted')});
-$('autoStay').addEventListener('click',()=>{stopAuto();$('payBtn').focus()});
+$('autoStay').addEventListener('click',()=>{track('auto_checkout_cancelled');stopAuto();$('payBtn').focus()});
 document.querySelectorAll('.payLink').forEach(a=>a.addEventListener('click',()=>{clearTimeout(autoT);store.set(KEY_AUTO,'1')}));
-document.querySelectorAll('.monthLink').forEach(a=>{a.href=CONFIG.monthlyLink;a.addEventListener('click',()=>{clearTimeout(autoT);store.set(KEY_AUTO,'1')})});
+document.querySelectorAll('.monthLink').forEach(a=>{a.href=CONFIG.monthlyLink;a.addEventListener('click',()=>{track('checkout_opened',{plan:'monthly',auto:false});clearTimeout(autoT);store.set(KEY_AUTO,'1')})});
 $('restoreBtn').addEventListener('click',()=>{if(autoT)stopAuto();const r=$('rest'),open=!r.classList.contains('open');r.classList.toggle('open',open);$('restoreBtn').setAttribute('aria-expanded',open);if(open)$('email').focus()});
 $('rest').addEventListener('submit',e=>{e.preventDefault();$('payNote').textContent='Restoring by email is coming soon. For now, contact UFC Access with your Stripe receipt and we\'ll sort it.'});
 $('wall').addEventListener('keydown',e=>{
@@ -1428,7 +1446,7 @@ $('wall').addEventListener('keydown',e=>{
   setInterval(upd,2000);
 }
 // share with a mate
-$('shareBtn').addEventListener('click',async()=>{
+$('shareBtn').addEventListener('click',async()=>{track('share_clicked');
   const url=location.origin+location.pathname,data={title:'UFC Access · Live UFC watch party',text:`Watching ${ev.n} live with UFC Access. 60 seconds free:`,url};
   if(navigator.share){try{await navigator.share(data)}catch(e){}return}
   try{await navigator.clipboard.writeText(url);$('shareT').textContent='Link copied'}catch(e){$('shareT').textContent=url}
