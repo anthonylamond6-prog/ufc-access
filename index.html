@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UFC Access</title>
+<title>UFC Access · Live UFC watch party</title>
 <meta name="claude:search" content="A one-page website for UFC Access, a paid online watch party for UFC fight nights. It opens on an event-poster hero naming the next main event with a live countdown. Visitors see a live countdown to the next card's first fight, the upcoming UFC schedule in UK time, the main card, how the watch party works, passes and FAQs. A realistic 3D stadium with a packed crowd, an octagon under spotlights and a centre-hung screen playing animated UFC Access graphics stays behind the page and the camera moves as you scroll. Includes a tale of the tape with fighter records and stats, and a live tracker of tonight's early prelims, prelims and main card; dark red fight-night look with 3D spinning countdown blocks and fight-card names that fly in like a TV graphic.">
 <meta name="description" content="Online UFC watch parties for every fight night. Live countdown to the next card, UK start times and your pass to the party.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +61,6 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 </style>
 <div class="vig" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<div class="intro-fx" aria-hidden="true"><i></i><b>UFC <span>Access</span></b></div>
 
 <style>
 header{position:fixed;inset:0 0 auto;z-index:9;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
@@ -85,61 +84,179 @@ nav .btn{min-height:44px;padding:0 20px;color:#fff;font-size:16px}
       <a href="#schedule">Schedule</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Passes</a>
-      <a class="btn" href="watch.html">Join the party</a>
+      <a class="btn" href="#top">Watch live</a>
     </nav>
   </div>
 </header>
 
 <style>
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+/* ---------- watch hero: the live stream is the first thing you see ---------- */
+.hero{position:relative;padding:84px 0 34px}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,4,5,.82) 0%,rgba(9,4,5,.35) 22%,rgba(9,4,5,.35) 70%,rgba(9,4,5,.85) 100%)}
 html:not(.gl) .hero{background:radial-gradient(ellipse 80% 60% at 50% 35%,#5a0f14 0%,#260809 45%,var(--bg) 75%)}
 body>section,body>footer,body>.ticker{position:relative;z-index:1}
 .dim{position:fixed;inset:0;z-index:0;background:var(--bg);opacity:0;pointer-events:none}
-.hero::before{content:"";position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(45deg,var(--steel) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,var(--steel) 0 1px,transparent 1px 26px);-webkit-mask:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 70%);mask:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 70%)}
 .stage{position:fixed;inset:0;z-index:0;overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity 1.4s}
 .gl .stage canvas{opacity:1}
 .gl .oct-bg{display:none}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,4,5,.94) 0%,rgba(9,4,5,.78) 32%,rgba(9,4,5,.15) 62%,rgba(9,4,5,0) 80%),linear-gradient(0deg,rgba(9,4,5,.9),transparent 22%)}
-.hero .lead{color:#e6d9d4;text-shadow:0 2px 12px rgba(0,0,0,.9)}
-.hero h1{text-shadow:0 6px 30px rgba(0,0,0,.6)}
-@media(max-width:900px){.hero::after{background:linear-gradient(180deg,rgba(9,4,5,.35),rgba(9,4,5,.55) 30%,rgba(9,4,5,.88) 60%,rgba(9,4,5,.95))}}
 .oct-bg{position:absolute;left:50%;top:50%;width:min(110vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.5;pointer-events:none}
 .oct-bg svg{width:100%;height:100%;animation:spin 120s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero .wrap{position:relative;z-index:2;width:100%}
-.hx{max-width:640px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
-.tag{display:inline-flex;align-items:center;gap:10px;font:700 17px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
-.tag i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+.hero .wrap{position:relative;z-index:2}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(227,38,45,.8)}70%{box-shadow:0 0 0 14px rgba(227,38,45,0)}100%{box-shadow:0 0 0 0 rgba(227,38,45,0)}}
-.hero h1{display:flex;flex-direction:column;font-size:clamp(64px,10.5vw,156px);line-height:.84;letter-spacing:.005em;animation:slam .9s cubic-bezier(.2,1.4,.4,1) both}
-.pvs{font-size:.34em;line-height:1;color:transparent;-webkit-text-stroke:2px var(--gold);letter-spacing:.14em;margin:.12em 0 .16em .04em}
-.belt{font:600 19px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);animation:up .8s .3s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.w-shell{width:min(100%,calc((100svh - 290px) * 16 / 9));min-width:min(100%,640px);margin:0 auto}
+.w-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:12px;animation:up .6s both}
+.tag{display:inline-flex;align-items:center;gap:10px;font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+.hero h1{font-size:clamp(30px,4.2vw,54px);line-height:1;margin-top:4px;text-shadow:0 4px 24px rgba(0,0,0,.7);display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .28em}
+.pvs{font-size:.5em;color:transparent;-webkit-text-stroke:1.5px var(--gold);letter-spacing:.12em}
+.belt{font:600 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-top:4px}
 .belt b{color:var(--gold)}
-.hcd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:12px 18px;border-left:3px solid var(--red);background:rgba(9,4,5,.55);backdrop-filter:blur(4px);animation:up .8s .4s both}
-.hcd span,.hcd small{font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
-.hcd b{font:400 clamp(30px,4vw,42px)/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.hcd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:8px 14px;border-left:3px solid var(--red);background:rgba(9,4,5,.6);backdrop-filter:blur(4px)}
+.hcd span,.hcd small{font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.hcd b{font:400 26px/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.03em}
 .hcd.live b{color:var(--red2)}
-@media(max-width:900px){.hero{align-items:flex-end;padding-bottom:48px}.hero h1{font-size:clamp(60px,19vw,110px)}}
-@keyframes slam{from{opacity:0;transform:scale(1.4);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.hero .lead{font-size:20px;color:var(--mute);max-width:36em;animation:up .8s .3s both}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.ctas{display:flex;gap:14px;flex-wrap:wrap;animation:up .8s .5s both}
-.js .hero h1{animation-delay:1.55s}.js .hero .belt{animation-delay:1.75s}.js .hero .lead{animation-delay:1.85s}.js .hero .hcd{animation-delay:1.95s}.js .hero .ctas{animation-delay:2.05s}
-@media (prefers-reduced-motion:reduce){.js .hero h1,.js .hero .lead,.js .hero .ctas,.js .hero .belt,.js .hero .hcd{animation:none}}
+
+/* player */
+.w-player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 1px rgba(227,38,45,.15);animation:up .6s .08s both}
+.w-feed{position:absolute;inset:0;transition:filter .9s ease,transform .9s ease}
+.w-feed canvas{width:100%;height:100%;display:block}
+.w-feed mux-player{position:absolute;inset:0;width:100%;height:100%;--media-object-fit:contain}
+.w-player.locked .w-feed{filter:blur(18px) brightness(.45) saturate(.7);transform:scale(1.06);pointer-events:none}
+.w-live{position:absolute;top:14px;left:14px;display:none;align-items:center;gap:8px;background:var(--red);padding:5px 11px;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;z-index:3}
+.w-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+.w-player.is-live .w-live{display:flex}
+@keyframes blink{50%{opacity:.25}}
+.w-prev{position:absolute;top:14px;right:14px;z-index:3;display:none;align-items:center;gap:10px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);padding:5px 12px 5px 7px;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.w-player.is-live:not(.paid):not(.locked) .w-prev{display:flex}
+.w-player.locked+.w-bar{display:none}
+.w-ring{width:24px;height:24px;transform:rotate(-90deg)}
+.w-ring circle{fill:none;stroke-width:4}
+.w-ring .bgc{stroke:rgba(255,255,255,.2)}.w-ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.w-prev b{font:400 19px Anton,Impact,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.w-sound{position:absolute;left:14px;bottom:62px;z-index:3;display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.25);font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.w-sound svg{width:20px;height:20px}
+.w-player.is-live.muted:not(.locked) .w-sound{display:inline-flex}
+
+/* before the stream starts */
+.w-off{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;background:radial-gradient(ellipse at 50% 45%,rgba(20,6,8,.86),rgba(5,2,3,.97))}
+.w-player.is-live .w-off{display:none}
+.w-off .k{font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--gold)}
+.w-off .t{font:400 clamp(44px,9vw,96px)/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.w-off .t.soon{font-size:clamp(28px,5vw,48px)}
+.w-off p{color:var(--mute);max-width:30em;font-size:16px}
+.w-spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.2);border-top-color:var(--red2);border-radius:50%;animation:spin 1s linear infinite;display:none}
+.w-off.soon .w-spin{display:block}
+
+/* paywall pop-up */
+.w-wall{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .5s}
+.w-player.locked .w-wall{opacity:1;pointer-events:auto}
+.w-card{width:min(430px,100%);background:linear-gradient(170deg,#24090c,#0f0607 70%);border:1px solid rgba(232,182,76,.45);box-shadow:0 0 0 1px rgba(227,38,45,.25),0 30px 80px rgba(0,0,0,.6);padding:24px 24px 18px;text-align:center;transform:translateY(24px) scale(.96);transition:transform .55s cubic-bezier(.2,1.3,.4,1)}
+.w-player.locked .w-card{transform:none}
+.w-card h2{font-size:clamp(22px,3.4vw,30px)}
+.w-price{font:400 clamp(44px,7vw,60px)/1 Anton,Impact,sans-serif;color:var(--gold);margin:10px 0 4px}
+.w-card p{color:var(--mute);margin:0 0 14px;font-size:16px}
+.w-card ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:7px;text-align:left;font-size:15px}
+.w-card li{display:flex;gap:10px;align-items:flex-start}
+.w-card li::before{content:"";flex:none;width:11px;height:11px;margin-top:6px;background:var(--red);clip-path:var(--oct)}
+.w-card .btn{width:100%}
+.w-note{margin-top:10px;font-size:14px;color:#f0b9b6;min-height:1.4em}
+.w-restore{display:block;margin:6px auto 0;background:none;border:0;color:var(--mute);font:500 15px Barlow,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+.w-restore:hover{color:var(--ink)}
+.w-rest{display:none;margin-top:8px;text-align:left}
+.w-rest.open{display:block}
+.w-rest label{display:block;font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:6px}
+.w-rest .row{display:flex;gap:8px}
+.w-rest input{flex:1;min-height:46px;padding:0 12px;background:#0b0506;border:1px solid var(--line);color:var(--ink);font:16px Barlow,sans-serif}
+.w-rest input:focus{border-color:var(--gold);outline:none}
+.w-rest button{min-height:46px;padding:0 16px;background:#2a1114;color:var(--ink);border:0;font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+
+/* pay bar under the player */
+.w-bar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:12px 14px 12px 18px;background:rgba(20,8,10,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-top:0;animation:up .6s .16s both}
+.w-bar p{font-size:16px;color:var(--mute)}
+.w-bar p b{color:var(--ink)}
+.w-bar .btn{min-height:48px}
+.w-bar .ok{display:none;align-items:center;gap:10px;font:700 17px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#5bd38a}
+.w-bar .ok svg{width:22px;height:22px}
+.w-bar.paid .ok{display:flex}.w-bar.paid .pay{display:none}
+.w-bar .pay{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;justify-content:space-between;flex:1}
+.w-more{display:block;margin:18px auto 0;width:max-content;font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);text-decoration:none}
+.w-more:hover{color:var(--ink)}
+
+@media(max-width:700px){
+  .hero{padding:72px 0 24px}
+  .hero .wrap{padding:0 10px}
+  .w-head{padding:0 6px}
+  .hcd{display:none}
+  .w-player.locked{aspect-ratio:auto;min-height:430px}
+  .w-card{padding:18px 14px 10px}.w-card ul{display:none}.w-price{margin:4px 0 2px}
+  .w-bar{padding:12px}.w-bar .btn{width:100%}
+  .w-sound{bottom:14px}
+  .w-player:not(.is-live):not(.locked){aspect-ratio:auto;min-height:250px}
+  .w-off{gap:4px}.w-off .k{font-size:13px}.w-off p{font-size:14px;line-height:1.45}
+}
+@media (prefers-reduced-motion:reduce){.w-head,.w-player,.w-bar{animation:none}}
 </style>
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="hx">
-      <div class="tag" id="heroTag"><i aria-hidden="true"></i><span>UFC 335 · Tonight · Las Vegas</span></div>
-      <h1 class="poster"><span class="pn" id="heroA">Oliveira</span><span class="pvs" id="heroVs">vs</span><span class="pn" id="heroB">Lopes</span></h1>
-      <p class="belt" id="heroBelt"><b>BMF title</b> · Lightweight main event</p>
-      <p class="lead">The online watch party for every UFC card. Put the fights on, jump into the party room, and live every round with a crowd of fight fans.</p>
-      <div class="hcd"><span id="heroCdL">First fight in</span><b id="heroCd">--:--:--</b><small id="heroWhen">22:00 UK time</small></div>
-      <div class="ctas">
-        <a class="btn" href="watch.html">Join the party</a>
-        <a class="btn ghost" href="#card">See the full card</a>
+    <div class="w-shell">
+      <div class="w-head">
+        <div>
+          <div class="tag" id="heroTag"><i aria-hidden="true"></i><span>UFC 335 · Tonight · Las Vegas</span></div>
+          <h1 class="poster"><span class="pn" id="heroA">Oliveira</span><span class="pvs" id="heroVs">vs</span><span class="pn" id="heroB">Lopes</span></h1>
+          <p class="belt" id="heroBelt"><b>BMF title</b> · Lightweight main event</p>
+        </div>
+        <div class="hcd"><span id="heroCdL">First fight in</span><b id="heroCd">--:--:--</b><small id="heroWhen">22:00 UK time</small></div>
       </div>
+
+      <div class="w-player" id="player">
+        <div class="w-feed" id="feedBox" aria-hidden="true"><canvas id="feed" width="1280" height="720"></canvas></div>
+        <div class="w-live"><i aria-hidden="true"></i>Live</div>
+        <div class="w-prev" aria-live="polite">
+          <svg class="w-ring" viewBox="0 0 30 30" aria-hidden="true"><circle class="bgc" cx="15" cy="15" r="12"/><circle class="fg" id="ringFg" cx="15" cy="15" r="12" stroke-dasharray="75.4" stroke-dashoffset="0"/></svg>
+          Free preview <b id="prevT">1:00</b>
+        </div>
+        <button class="w-sound" id="soundBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Tap for sound</button>
+
+        <div class="w-off" id="off" aria-live="polite">
+          <div class="k" id="offK">The party goes live in</div>
+          <div class="w-spin" aria-hidden="true"></div>
+          <div class="t" id="offT">--:--:--</div>
+          <p id="offP">Your free 60-second preview starts the moment we go live. Keep this page open.</p>
+        </div>
+
+        <div class="w-wall" id="wall" role="dialog" aria-modal="true" aria-labelledby="wallTitle" aria-describedby="wallDesc">
+          <div class="w-card">
+            <h2 id="wallTitle">Your free preview has ended</h2>
+            <div class="w-price" id="price">£2.50</div>
+            <p id="wallDesc">Pay once to watch the rest of the night live.</p>
+            <ul>
+              <li>Every fight tonight, from early prelims to the main event</li>
+              <li>This device is remembered, so you can leave and come back</li>
+              <li>Apple Pay, Google Pay or card, through Stripe</li>
+            </ul>
+            <a class="btn payLink" id="payBtn" href="#">Pay £2.50 to watch live</a>
+            <div class="w-note" id="payNote" role="status"></div>
+            <button class="w-restore" id="restoreBtn" type="button" aria-expanded="false" aria-controls="rest">Already paid on another device?</button>
+            <form class="w-rest" id="rest">
+              <label for="email">Email you paid with</label>
+              <div class="row"><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><button type="submit">Restore</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-bar" id="wbar">
+        <div class="pay">
+          <p id="barMsg"><b>60 seconds free</b>, then <b>£2.50</b> unlocks the whole night on this device.</p>
+          <a class="btn payLink" href="#">Get the full night · £2.50</a>
+        </div>
+        <div class="ok" id="barOk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="barOkT">You're in for the whole night</span></div>
+      </div>
+      <a class="w-more" href="#countdown">Fight card, schedule and more ↓</a>
     </div>
   </div>
 </section>
@@ -437,7 +554,7 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
         <h3>Fight night</h3>
         <div class="price">£2.50<small>per event</small></div>
         <ul><li>Entry to one UFC watch party</li><li>60-second free preview first</li><li>Early prelims to main event</li><li>Pay once, this device is remembered</li></ul>
-        <a class="btn ghost" href="watch.html">Watch tonight for £2.50</a>
+        <a class="btn ghost" href="#top">Watch tonight for £2.50</a>
       </div>
       <div class="plan best rv">
         <span class="tg">Best value</span>
@@ -487,7 +604,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap rv">
     <h2>Don't watch alone</h2>
     <p>Grab your pass and your link will be waiting before the first walkout.</p>
-    <a class="btn" href="watch.html">Join the party</a>
+    <a class="btn" href="#top">Watch live</a>
   </div>
 </section>
 <footer>
@@ -895,7 +1012,7 @@ function hero3d(){
   const dim=$('dim'),hero=$('top');
   function frame(now){
     const t=(now-t0)/1000;
-    if(!calm)r.toneMappingExposure=t<1.2?0:Math.min(.95,(t-1.2)*.55);
+    if(!calm)r.toneMappingExposure=Math.min(.95,t*.6);
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;
     const anchor=scrollY+innerHeight*.45*Math.min(1,scrollY/(innerHeight*.5)),tops=secs.map(s=>s.offsetTop);
     let i=0;while(i<tops.length-1&&tops[i+1]<=anchor)i++;
@@ -909,7 +1026,7 @@ function hero3d(){
     const p=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.8||1)));
     dim.style.opacity=(p*(small?.74:.7)).toFixed(3);
     const vw=host.clientWidth,vh=host.clientHeight;
-    if(!small&&p<1){cam.setViewOffset(vw,vh,-vw*.2*(1-p),0,vw,vh)}else if(cam.view&&cam.view.enabled){cam.clearViewOffset()}
+    if(cam.view&&cam.view.enabled){cam.clearViewOffset()}
     const a=pg.attributes.position.array;
     for(let i=0;i<P;i++){a[i*3+1]+=spd[i];if(a[i*3+1]>9)a[i*3+1]=0}
     pg.attributes.position.needsUpdate=true;
@@ -931,7 +1048,8 @@ function hero3d(){
   run();
   requestAnimationFrame(()=>root.classList.add('gl'));
 }
-try{hero3d()}catch(err){console.warn('3D off',err)}
+const start3d=()=>setTimeout(()=>{try{hero3d()}catch(err){console.warn('3D off',err)}},700);
+if(document.readyState==='complete')start3d();else addEventListener('load',start3d,{once:true});
 observe(document.querySelectorAll('.rv'));
 
 const hdr=$('hdr');
@@ -940,6 +1058,136 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 $('yr').textContent=new Date().getFullYear();
 tickClock();setInterval(tickClock,1000);
+
+/* ================= live player, free preview and paywall ================= */
+{
+const CONFIG={
+  price:'£2.50',
+  previewSeconds:60,
+  paymentLink:'https://buy.stripe.com/bJe14meHi1BQgTo1UD28800',
+  muxPlaybackId:'',          // your Mux live stream's PUBLIC playback ID (never the stream key)
+  opensEarly:15*60e3          // party room opens 15 minutes before the first fight
+};
+const qs=new URLSearchParams(location.search);
+const demo=qs.get('demo')==='1';     // ?demo=1 pretends the stream is live, for testing
+const player=$('player'),bar=$('wbar'),prevT=$('prevT'),ring=$('ringFg');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ev=upcoming()[0]||EV[EV.length-1];
+const evEnd=ev.st?new Date(ev.st[ev.st.length-1][1]).getTime():ev.f.getTime()+LIVE_FOR;
+const opens=ev.f.getTime()-CONFIG.opensEarly;
+const KEY_USED='ua_preview_'+ev.n.replace(/\W+/g,'')+'_'+ev.first.slice(0,10),KEY_PASS='ua_pass';
+
+// back from Stripe checkout: remember this device until the event ends
+{const sid=qs.get('session_id');
+ if(sid&&/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)){store.set(KEY_PASS,String(evEnd));store.set('ua_session',sid)}
+ if(sid)history.replaceState(null,'',location.pathname+location.hash)}
+const hasPass=()=>{const p=Number(store.get(KEY_PASS));return !!p&&Date.now()<p};
+
+let used=Number(store.get(KEY_USED)||0),live=false,playing=false,last=performance.now();
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const paid=()=>player.classList.contains('paid');
+
+document.querySelectorAll('.payLink').forEach(a=>{a.href=CONFIG.paymentLink;a.addEventListener('click',()=>{$('payNote').textContent='Opening secure Stripe checkout…'})});
+$('payBtn').textContent='Pay '+CONFIG.price+' to watch live';$('price').textContent=CONFIG.price;
+
+function setPaid(){
+  player.classList.remove('locked');player.classList.add('paid');bar.classList.add('paid');
+  $('barOkT').textContent=`You're in. This device is unlocked until ${fT.format(new Date(evEnd))} UK time`;
+  if(mux)try{mux.play()}catch(e){}
+}
+function lock(){
+  if(player.classList.contains('locked'))return;
+  player.classList.add('locked');$('feedBox').setAttribute('aria-hidden','true');
+  if(mux)try{mux.pause()}catch(e){}
+  $('barMsg').innerHTML='<b>Free preview over.</b> £2.50 unlocks the rest of the night.';
+  setTimeout(()=>$('payBtn').focus({preventScroll:true}),400);
+}
+function setLive(on){
+  live=on;player.classList.toggle('is-live',on);
+  if(!on)playing=false;
+}
+
+// preview only counts while the stream is actually live and playing on screen
+function tick(now){
+  const dt=Math.min(1,(now-last)/1000);last=now;
+  if(live&&playing&&!document.hidden&&!paid()&&!player.classList.contains('locked')){
+    used+=dt;if(Math.floor(used*2)%4===0)store.set(KEY_USED,used.toFixed(1));
+    const left=CONFIG.previewSeconds-used;
+    prevT.textContent=fmt(left);ring.style.strokeDashoffset=String(75.4*(1-Math.max(0,left)/CONFIG.previewSeconds));
+    if(left<=0){store.set(KEY_USED,String(CONFIG.previewSeconds));lock()}
+  }
+  requestAnimationFrame(tick);
+}
+
+// "goes live in" panel before the stream starts
+function offPanel(){
+  if(live)return;
+  const now=Date.now(),off=$('off'),ms=opens-now;
+  if(now>=evEnd){$('offK').textContent='That\'s a wrap';$('offT').textContent='See you next time';$('offT').className='t soon';off.classList.remove('soon');
+    $('offP').textContent='This watch party has finished. Check the schedule below for the next fight night.';return}
+  if(ms>0){const s=Math.floor(ms/1000),d=Math.floor(s/86400);
+    $('offK').textContent='The party goes live in';off.classList.remove('soon');$('offT').className='t';
+    $('offT').textContent=(d?d+'d ':'')+[Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(pad).join(':');
+    $('offP').innerHTML=`Doors open <b>${fD.format(new Date(opens))}, ${fT.format(new Date(opens))}</b> UK time. Your free 60-second preview starts the moment we go live.`}
+  else{$('offK').textContent='Starting any moment';off.classList.add('soon');$('offT').className='t soon';$('offT').textContent='Stay on this page';
+    $('offP').textContent='The stream will appear here on its own as soon as we go live. Your free preview starts then.'}
+}
+
+// the real stream (Mux) or a stand-in picture
+let mux=null;
+function makeMux(){
+  const box=$('feedBox');
+  if(mux)mux.remove();
+  mux=document.createElement('mux-player');
+  mux.setAttribute('playback-id',CONFIG.muxPlaybackId);
+  mux.setAttribute('stream-type','ll-live');
+  mux.setAttribute('autoplay','muted');mux.setAttribute('muted','');mux.setAttribute('playsinline','');
+  mux.setAttribute('accent-color','#e3262d');
+  mux.setAttribute('metadata-video-title',`${ev.n}: ${ev.h} watch party`);
+  box.appendChild(mux);
+  mux.addEventListener('playing',()=>{setLive(true);playing=true;box.removeAttribute('aria-hidden');player.classList.toggle('muted',!!mux.muted)});
+  mux.addEventListener('pause',()=>{playing=false});
+  mux.addEventListener('waiting',()=>{playing=false});
+  mux.addEventListener('volumechange',()=>player.classList.toggle('muted',!!mux.muted));
+  mux.addEventListener('error',()=>{setLive(false)});
+  mux.addEventListener('ended',()=>{setLive(false)});
+}
+if(CONFIG.muxPlaybackId){
+  const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@mux/mux-player@3.1.0/dist/mux-player.js';document.head.appendChild(sc);
+  $('feed').remove();makeMux();
+  // keep checking for the stream while we're not live yet
+  setInterval(()=>{if(!live&&!document.hidden&&Date.now()>opens-30*60e3&&Date.now()<evEnd)makeMux()},20000);
+}else{
+  // stand-in picture until a playback ID is added
+  const cv=$('feed'),g=cv.getContext('2d');
+  const oct=(x,y,r)=>{g.beginPath();for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;g[k?'lineTo':'moveTo'](x+r*Math.cos(a),y+r*Math.sin(a))}g.closePath()};
+  const draw=t=>{const w=cv.width,h=cv.height;
+    const bg=g.createRadialGradient(w*.5,h*.45,h*.1,w*.5,h*.5,w*.75);bg.addColorStop(0,'#2a0a0e');bg.addColorStop(1,'#050203');g.fillStyle=bg;g.fillRect(0,0,w,h);
+    for(let i=0;i<5;i++){const x=w*(.15+i*.175)+Math.sin(t*.4+i)*30;const gr=g.createLinearGradient(x,0,x,h);gr.addColorStop(0,'rgba(255,240,230,.16)');gr.addColorStop(1,'rgba(255,240,230,0)');g.fillStyle=gr;g.beginPath();g.moveTo(x-20,0);g.lineTo(x+20,0);g.lineTo(x+140,h);g.lineTo(x-140,h);g.fill()}
+    const s=Math.cos(t*1.3);g.save();g.translate(w/2,h*.44);g.scale(Math.max(.06,Math.abs(s)),1);oct(0,0,h*.17);g.fillStyle=s>0?'#e3262d':'#a3141a';g.fill();g.lineWidth=8;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.font=`400 ${h*.11}px Anton, Impact, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('UA',0,h*.006);g.restore();
+    g.fillStyle='#fff';g.font=`400 ${h*.085}px Anton, Impact, sans-serif`;g.textAlign='center';g.fillText('UFC ACCESS LIVE',w/2,h*.74);
+    g.fillStyle='rgba(255,255,255,.7)';g.font=`600 ${h*.04}px "Barlow Condensed", Arial, sans-serif`;g.fillText('WATCH PARTY',w/2,h*.81)};
+  const t0=performance.now();let fr=0;
+  const loop=now=>{if(!document.hidden&&!player.classList.contains('locked')&&(fr++%2===0))draw((now-t0)/1000);requestAnimationFrame(loop)};
+  draw(0);requestAnimationFrame(loop);
+  if(demo){setLive(true);playing=true}
+}
+
+$('soundBtn').addEventListener('click',()=>{if(mux){mux.muted=false;try{mux.play()}catch(e){}}player.classList.remove('muted')});
+$('restoreBtn').addEventListener('click',()=>{const r=$('rest'),open=!r.classList.contains('open');r.classList.toggle('open',open);$('restoreBtn').setAttribute('aria-expanded',open);if(open)$('email').focus()});
+$('rest').addEventListener('submit',e=>{e.preventDefault();$('payNote').textContent='Restoring by email is coming soon. For now, contact UFC Access with your Stripe receipt and we\'ll sort it.'});
+$('wall').addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||!player.classList.contains('locked'))return;
+  const f=[...$('wall').querySelectorAll('a,button,input')].filter(el=>el.offsetParent!==null);if(!f.length)return;
+  const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+
+if(hasPass())setPaid();
+else if(used>=CONFIG.previewSeconds){prevT.textContent='0:00';ring.style.strokeDashoffset='75.4';lock()}
+else{prevT.textContent=fmt(CONFIG.previewSeconds-used);ring.style.strokeDashoffset=String(75.4*used/CONFIG.previewSeconds)}
+offPanel();setInterval(offPanel,1000);requestAnimationFrame(tick);
+}
 }
 </script>
 </body>
