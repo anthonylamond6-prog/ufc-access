@@ -188,6 +188,7 @@ html.ua-burst .lights b{animation-duration:1.1s}
 /* before the stream starts */
 .w-off{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;background:radial-gradient(ellipse at 50% 45%,rgba(20,6,8,.86),rgba(5,2,3,.97))}
 .w-player.is-live .w-off{display:none}
+.fx{margin:2px 0 10px;font-size:14px;line-height:1.35;color:rgba(255,255,255,.7)}.fx b{color:#fff;font-weight:600}
 .w-recon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:600 15px/1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
 .w-recon i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -334,6 +335,7 @@ body.has-sticky footer{padding-bottom:84px}
           <div class="w-card">
             <h2 id="wallTitle">Your free preview has ended</h2>
             <div class="w-price" id="price">£2</div>
+            <p class="fx" data-gbp="2" hidden></p>
             <p id="wallDesc">Pay once to watch the rest of the night live.</p>
             <ul>
               <li>Every fight tonight, from early prelims to the main event</li>
@@ -680,6 +682,7 @@ body.has-sticky footer{padding-bottom:84px}
       <div class="plan rv">
         <h3>Fight night</h3>
         <div class="price">£2<small>per event</small></div>
+        <p class="fx" data-gbp="2" hidden></p>
         <ul><li>Entry to one UFC watch party</li><li>60-second free preview first</li><li>Early prelims to main event</li><li>Pay once, this device is remembered</li></ul>
         <a class="btn ghost" href="#top">Watch tonight for £2</a>
       </div>
@@ -687,6 +690,7 @@ body.has-sticky footer{padding-bottom:84px}
         <span class="tg">Best value</span>
         <h3>Monthly</h3>
         <div class="price">£5<small>per month</small></div>
+        <p class="fx" data-gbp="5" data-per="a month" hidden></p>
         <ul><li>Every UFC watch party that month</li><li>Numbered events and Fight Nights</li><li>Live party chat</li><li>About 4 fight nights, cheaper than paying each time</li><li>Cancel any time</li></ul>
         <a class="btn monthLink" href="#">Go monthly · £5</a>
       </div>
@@ -1417,6 +1421,29 @@ if(CONFIG.muxPlaybackId){
   if(demo){setLive(true);playing=true}
 }
 
+
+// visitors outside the UK see roughly what the price is in their own money.
+// Stripe's checkout then charges them in that currency automatically (Adaptive Pricing), and we still get pounds.
+(function localPrice(){
+  const els=document.querySelectorAll('.fx[data-gbp]');if(!els.length)return;
+  const TZ={'Europe/Dublin':'EUR','Europe/Stockholm':'SEK','Europe/Oslo':'NOK','Europe/Copenhagen':'DKK','Europe/Warsaw':'PLN','Europe/Prague':'CZK','Europe/Budapest':'HUF','Europe/Bucharest':'RON','Europe/Zurich':'CHF','Europe/Istanbul':'TRY',
+    'America/Toronto':'CAD','America/Vancouver':'CAD','America/Edmonton':'CAD','America/Winnipeg':'CAD','America/Halifax':'CAD','America/St_Johns':'CAD','America/Regina':'CAD',
+    'America/Sao_Paulo':'BRL','America/Mexico_City':'MXN','Pacific/Auckland':'NZD','Asia/Dubai':'AED','Asia/Kolkata':'INR','Asia/Calcutta':'INR','Asia/Singapore':'SGD','Asia/Tokyo':'JPY',
+    'Africa/Johannesburg':'ZAR','Africa/Lagos':'NGN','Asia/Manila':'PHP','Asia/Riyadh':'SAR','Asia/Hong_Kong':'HKD','Asia/Karachi':'PKR'};
+  const EURO=/^Europe\/(Paris|Berlin|Madrid|Rome|Amsterdam|Brussels|Vienna|Lisbon|Athens|Helsinki|Luxembourg|Bratislava|Ljubljana|Tallinn|Riga|Vilnius|Malta|Nicosia|Zagreb|Monaco)$/;
+  const UK=/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/;
+  const BY_REGION={US:'USD',CA:'CAD',AU:'AUD',NZ:'NZD',IE:'EUR',FR:'EUR',DE:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',BE:'EUR',PT:'EUR',AT:'EUR',FI:'EUR',GR:'EUR',SE:'SEK',NO:'NOK',DK:'DKK',PL:'PLN',CH:'CHF',BR:'BRL',MX:'MXN',IN:'INR',AE:'AED',ZA:'ZAR',NG:'NGN',SG:'SGD',JP:'JPY',PH:'PHP',PK:'PKR'};
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(UK.test(tz))return; // UK visitors already see pounds
+  let cur=TZ[tz]||(EURO.test(tz)?'EUR':'')||(/^Australia\//.test(tz)?'AUD':'')||(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky)/.test(tz)||/^Pacific\/Honolulu$/.test(tz)?'USD':'');
+  if(!cur){const r=((navigator.languages||[navigator.language||''])[0]||'').split('-')[1];cur=BY_REGION[(r||'').toUpperCase()]||''}
+  if(!cur||cur==='GBP')return;
+  const show=rate=>{if(!(rate>0))return;let nf;try{nf=new Intl.NumberFormat(navigator.language||'en',{style:'currency',currency:cur,maximumFractionDigits:rate*2>=100?0:2})}catch(e){return}
+    els.forEach(el=>{const v=nf.format(Number(el.dataset.gbp)*rate);el.replaceChildren('About ',Object.assign(document.createElement('b'),{textContent:v}),(el.dataset.per?' '+el.dataset.per:'')+' in your currency. Checkout shows the exact amount.');el.hidden=false})};
+  const KEY='ua_fx_'+cur;let c=null;try{c=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(c&&Date.now()-c.t<12*3600e3)return show(c.r);
+  fetch('https://open.er-api.com/v6/latest/GBP').then(r=>r.json()).then(j=>{const rate=j&&j.rates&&j.rates[cur];if(rate>0){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),r:rate}))}catch(e){}show(rate)}}).catch(()=>{});
+})();
 $('soundBtn').addEventListener('click',()=>{if(mux){mux.muted=false;try{mux.play()}catch(e){}}player.classList.remove('muted')});
 $('autoStay').addEventListener('click',()=>{track('auto_checkout_cancelled');stopAuto();$('payBtn').focus()});
 document.querySelectorAll('.payLink').forEach(a=>a.addEventListener('click',()=>{clearTimeout(autoT);store.set(KEY_AUTO,'1')}));
