@@ -1322,8 +1322,9 @@ function setLive(on){
 
 // preview only counts while the stream is actually live and playing on screen
 let prevStarted=false,beat=0;
-// 'watching' heartbeat once a minute, so the admin page can count people watching right now
-setInterval(()=>{if(live&&playing&&!document.hidden)track('watching',{paid:paid()})},60e3);
+// once a minute from every open, visible tab, so the admin page can count who is here and who is watching
+const beatNow=()=>{if(!document.hidden)track('heartbeat',{watching:!!(live&&playing),paid:paid(),locked:locked()})};
+setTimeout(beatNow,5e3);setInterval(beatNow,60e3);
 function tick(){
   const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;
   if(live&&playing&&!document.hidden&&!paid()&&!player.classList.contains('locked')){
