@@ -1167,7 +1167,9 @@ const demo=qs.get('demo')==='1';     // ?demo=1 pretends the stream is live, for
 const player=$('player'),bar=$('wbar'),prevT=$('prevT'),ring=$('ringFg');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const ev=upcoming()[0]||EV[EV.length-1];
-const evEnd=ev.st?new Date(ev.st[ev.st.length-1][1]).getTime():ev.f.getTime()+LIVE_FOR;
+const showEnd=ev.st?new Date(ev.st[ev.st.length-1][1]).getTime():ev.f.getTime()+LIVE_FOR;
+// passes and stream checks last until midday after the show, in case it runs late
+const evEnd=showEnd+7*3600e3;
 const opens=ev.f.getTime()-CONFIG.opensEarly;
 const KEY_USED='ua_preview_'+ev.n.replace(/\W+/g,'')+'_'+ev.first.slice(0,10),KEY_PASS='ua_pass';
 
@@ -1200,7 +1202,7 @@ function openChat(){
 function setPaid(){
   openChat();
   player.classList.remove('locked');player.classList.add('paid');bar.classList.add('paid');
-  $('barOkT').textContent=`You're in. This device is unlocked until ${fT.format(new Date(evEnd))} UK time`;
+  $('barOkT').textContent=`You're in for the whole night, however late it runs. Unlocked on this device until ${fD.format(new Date(evEnd))}, ${fT.format(new Date(evEnd))}`;
   if(mux)try{mux.play()}catch(e){}
 }
 const locked=()=>player.classList.contains('locked');
@@ -1251,6 +1253,8 @@ function offPanel(){
   const now=Date.now(),off=$('off'),ms=opens-now;
   if(now>=evEnd){$('offK').textContent='That\'s a wrap';$('offT').textContent='See you next time';$('offT').className='t soon';off.classList.remove('soon');
     $('offP').textContent='This watch party has finished. Check the schedule below for the next fight night.';return}
+  if(now>=showEnd){$('offK').textContent='Back in a moment';off.classList.add('soon');$('offT').className='t soon';$('offT').textContent='Stay on this page';
+    $('offP').textContent='If we\'re still live, the stream comes back here on its own. If the show has finished, see you next fight night.';return}
   if(ms>0){const s=Math.floor(ms/1000),d=Math.floor(s/86400);
     $('offK').textContent='The party goes live in';off.classList.remove('soon');$('offT').className='t';
     $('offT').textContent=(d?d+'d ':'')+[Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(pad).join(':');
