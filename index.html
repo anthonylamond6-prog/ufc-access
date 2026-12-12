@@ -207,7 +207,7 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
 /* stage: player + chat */
 .w-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .w-main{min-width:0}
-.w-chat{position:relative;display:flex;flex-direction:column;min-height:420px;background:rgba(14,6,7,.92);border:1px solid var(--line);animation:up .6s .12s both}
+.w-chat{position:relative;display:flex;flex-direction:column;min-height:420px;height:460px;background:rgba(14,6,7,.92);border:1px solid var(--line);animation:up .6s .12s both}
 .w-chat-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em}
 .w-chat-h span{color:var(--mute);font-size:13px}
 .w-chat.open .w-chat-h span{color:#5bd38a}
@@ -224,7 +224,7 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
 @media(min-width:1100px){
   .w-shell{width:min(100%,calc((100svh - 290px) * 16 / 9 + 354px))}
   .w-stage{grid-template-columns:minmax(0,1fr) 340px}
-  .w-chat{min-height:0}
+  .w-chat{min-height:0;height:auto}
 }
 /* why join */
 .w-perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -261,7 +261,7 @@ body.has-sticky footer{padding-bottom:84px}
   .w-player:not(.is-live):not(.locked){aspect-ratio:auto;min-height:250px}
   .w-off{gap:4px}.w-off .k{font-size:13px}.w-off p{font-size:14px;line-height:1.45}
   .w-perks{grid-template-columns:1fr}
-  .w-chat{min-height:380px}
+  .w-chat{min-height:0;height:440px}
   .w-sticky span{font-size:15px}.w-st-x{display:none}
 }
 @media (prefers-reduced-motion:reduce){.w-head,.w-player,.w-bar,.w-chat{animation:none}.w-sticky{transition:none}}
@@ -1158,7 +1158,8 @@ const CONFIG={
   previewSeconds:60,
   paymentLink:'https://buy.stripe.com/bJe14meHi1BQgTo1UD28800',
   muxPlaybackId:'9wGay1CgYmlA00Tc1bf8xrAWTcp1wabM028GkY800QiCig',   // PUBLIC playback ID (never the stream key)
-  chatHandle:'',              // your Chatango group name, e.g. 'ufcaccess' (leave empty until the group exists)
+  chatHandle:'ufcaccess1',    // Chatango group name
+  chatId:'cid0020000458095545710', // from Chatango's embed code
   opensEarly:15*60e3          // party room opens 15 minutes before the first fight
 };
 const qs=new URLSearchParams(location.search);
@@ -1190,10 +1191,10 @@ function openChat(){
   if(chatOn||!CONFIG.chatHandle)return;chatOn=true;
   const body=$('chatBody');$('chatWait').remove();
   const sc=document.createElement('script');
-  sc.id='cid0020000'+String(Math.floor(Math.random()*1e10)).padStart(10,'0');
+  sc.id=CONFIG.chatId||('cid0020000'+String(Math.floor(Math.random()*1e10)).padStart(10,'0'));
   sc.setAttribute('data-cfasync','false');sc.async=true;sc.src='https://st.chatango.com/js/gz/emb.js';
   sc.style.cssText='width:100%;height:100%;';
-  sc.text=JSON.stringify({handle:CONFIG.chatHandle,arch:'js',styles:{a:'e3262d',b:100,c:'FFFFFF',d:'FFFFFF',e:'0e0607',f:100,g:'F7F1EC',h:'0e0607',i:100,j:'F7F1EC',k:'e3262d',l:'e3262d',m:'e3262d',n:'FFFFFF',p:'10',q:'e3262d',r:100,ab:false,usricon:0,surl:0,cnrs:'0',fwtickm:1}});
+  sc.text=JSON.stringify({handle:CONFIG.chatHandle,arch:'js',styles:{a:'e3262d',b:100,c:'FFFFFF',d:'FFFFFF',e:'0e0607',f:100,g:'F7F1EC',h:'0e0607',i:100,j:'F7F1EC',k:'e3262d',l:'e3262d',m:'e3262d',n:'FFFFFF',p:'10',q:'e3262d',r:100,usricon:0.6,cnrs:'0',fwtickm:1}});
   body.appendChild(sc);
 }
 function setPaid(){
