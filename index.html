@@ -177,6 +177,10 @@ html.ua-burst .lights b{animation-duration:1.1s}
 /* before the stream starts */
 .w-off{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;background:radial-gradient(ellipse at 50% 45%,rgba(20,6,8,.86),rgba(5,2,3,.97))}
 .w-player.is-live .w-off{display:none}
+.w-recon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:600 15px/1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.w-recon i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.w-player.is-live.stall:not(.locked) .w-recon{display:flex}
 .w-off .k{font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--gold)}
 .w-off .t{font:400 clamp(44px,9vw,96px)/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .w-off .t.soon{font-size:clamp(28px,5vw,48px)}
@@ -301,6 +305,7 @@ body.has-sticky footer{padding-bottom:84px}
       <div class="w-player" id="player">
         <div class="w-feed" id="feedBox" aria-hidden="true"><canvas id="feed" width="1280" height="720"></canvas></div>
         <div class="w-live"><i aria-hidden="true"></i>Live</div>
+        <div class="w-recon" role="status"><i aria-hidden="true"></i>Reconnecting…</div>
         <div class="w-prev" aria-live="polite">
           <svg class="w-ring" viewBox="0 0 30 30" aria-hidden="true"><circle class="bgc" cx="15" cy="15" r="12"/><circle class="fg" id="ringFg" cx="15" cy="15" r="12" stroke-dasharray="75.4" stroke-dashoffset="0"/></svg>
           Free preview <b id="prevT">1:00</b>
@@ -1330,10 +1335,15 @@ function offPanel(){
 }
 
 // the real stream (Mux) or a stand-in picture
-let mux=null;
+let mux=null,muxBorn=0,lastPlay=0;
+// a live stream hiccups now and then (slow upload, OBS reconnect, a late segment).
+// Keep the player up and show "Reconnecting" instead of dropping back to the countdown.
+const GRACE=45e3; // how long a stalled stream may try to recover before we call it offline
+function stall(on){player.classList.toggle('stall',!!on)}
 function makeMux(){
   const box=$('feedBox');
   if(mux)mux.remove();
+  muxBorn=Date.now();
   mux=document.createElement('mux-player');
   mux.setAttribute('playback-id',CONFIG.muxPlaybackId);
   mux.setAttribute('stream-type','live');
@@ -1341,19 +1351,37 @@ function makeMux(){
   mux.setAttribute('accent-color','#e3262d');
   mux.setAttribute('metadata-video-title',`${ev.n}: ${ev.h} watch party`);
   box.appendChild(mux);
-  mux.addEventListener('playing',()=>{setLive(true);if(locked()){silence();return}playing=true;box.removeAttribute('aria-hidden');player.classList.toggle('muted',!!mux.muted)});
-  mux.addEventListener('play',()=>{if(locked())silence()});
-  mux.addEventListener('pause',()=>{playing=false});
-  mux.addEventListener('waiting',()=>{playing=false});
-  mux.addEventListener('volumechange',()=>player.classList.toggle('muted',!!mux.muted));
-  mux.addEventListener('error',()=>{setLive(false)});
-  mux.addEventListener('ended',()=>{setLive(false)});
+  const m=mux;
+  m.addEventListener('playing',()=>{if(m!==mux)return;lastPlay=Date.now();stall(false);setLive(true);if(locked()){silence();return}playing=true;box.removeAttribute('aria-hidden');player.classList.toggle('muted',!!m.muted)});
+  m.addEventListener('timeupdate',()=>{if(m===mux&&!m.paused){lastPlay=Date.now();if(live)stall(false)}});
+  m.addEventListener('play',()=>{if(locked())silence()});
+  m.addEventListener('pause',()=>{if(m===mux)playing=false});
+  m.addEventListener('waiting',()=>{if(m===mux){playing=false;if(live)stall(true)}});
+  m.addEventListener('stalled',()=>{if(m===mux&&live)stall(true)});
+  m.addEventListener('volumechange',()=>{if(m===mux)player.classList.toggle('muted',!!m.muted)});
+  // errors and "ended" mid-show are usually a blip: keep showing the stream and let it recover
+  m.addEventListener('error',()=>{if(m===mux){playing=false;if(live)stall(true)}});
+  m.addEventListener('ended',()=>{if(m===mux){playing=false;if(live)stall(true)}});
 }
 if(CONFIG.muxPlaybackId){
   const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@mux/mux-player@3.1.0/dist/mux-player.js';document.head.appendChild(sc);
   $('feed').remove();makeMux();
-  // keep checking for the stream while we're not live yet
-  setInterval(()=>{if(!live&&!document.hidden&&Date.now()<evEnd)makeMux()},20000);
+  setInterval(()=>{
+    if(document.hidden||Date.now()>=evEnd||!mux)return;
+    const now=Date.now();
+    if(live){
+      // playing fine, or paused on purpose (locked / viewer pressed pause): leave it alone
+      if(locked()||(mux.paused&&!player.classList.contains('stall')))return;
+      if(now-lastPlay<15e3)return;
+      // stuck for a while: try a fresh player once every 15s, but stay on the stream screen
+      if(now-muxBorn>15e3)makeMux();
+      // only after a long silence do we go back to the "back in a moment" panel
+      if(now-lastPlay>GRACE){stall(false);setLive(false)}
+    }else if(now-muxBorn>30e3&&(mux.readyState||0)<2){
+      // not live yet: look for the stream every 30s, without cutting off a player that is still loading
+      makeMux();
+    }
+  },5000);
 }else{
   // stand-in picture until a playback ID is added
   const cv=$('feed'),g=cv.getContext('2d');
