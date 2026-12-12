@@ -5,7 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UFC Access · Live UFC watch party</title>
 <meta name="claude:search" content="A one-page website for UFC Access, a paid online watch party for UFC fight nights. It opens on an event-poster hero naming the next main event with a live countdown. Visitors see a live countdown to the next card's first fight, the upcoming UFC schedule in UK time, the main card, how the watch party works, passes and FAQs. A realistic 3D stadium with a packed crowd, an octagon under spotlights and a centre-hung screen playing animated UFC Access graphics stays behind the page and the camera moves as you scroll. Includes a tale of the tape with fighter records and stats, and a live tracker of tonight's early prelims, prelims and main card; dark red fight-night look with 3D spinning countdown blocks and fight-card names that fly in like a TV graphic.">
-<meta name="description" content="Online UFC watch parties for every fight night. Live countdown to the next card, UK start times and your pass to the party.">
+<meta name="description" content="Watch every UFC fight night with live reactions from the UFC Access crew. 60 seconds free, then £2.50 for the whole night.">
+<meta name="theme-color" content="#0e0607">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UFC Access">
+<meta property="og:url" content="https://ufcaccess.com/">
+<meta property="og:title" content="UFC Access · Live UFC watch party">
+<meta property="og:description" content="Every fight, live reactions. 60 seconds free, then £2.50 for the whole night.">
+<meta property="og:image" content="https://raw.githubusercontent.com/anthonylamond6-prog/ufc-access/main/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UFC Access live watch party: 60 seconds free, £2.50 the whole night">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UFC Access · Live UFC watch party">
+<meta name="twitter:description" content="Every fight, live reactions. 60 seconds free, then £2.50 for the whole night.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/anthonylamond6-prog/ufc-access/main/img/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -188,7 +204,49 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
 .w-bar .ok svg{width:22px;height:22px}
 .w-bar.paid .ok{display:flex}.w-bar.paid .pay{display:none}
 .w-bar .pay{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;justify-content:space-between;flex:1}
-.w-more{display:block;margin:18px auto 0;width:max-content;font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);text-decoration:none}
+/* stage: player + chat */
+.w-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.w-main{min-width:0}
+.w-chat{position:relative;display:flex;flex-direction:column;min-height:420px;background:rgba(14,6,7,.92);border:1px solid var(--line);animation:up .6s .12s both}
+.w-chat-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.w-chat-h span{color:var(--mute);font-size:13px}
+.w-chat.open .w-chat-h span{color:#5bd38a}
+.w-chat-body{position:relative;flex:1;min-height:0}
+.w-chat-body>script+div,.w-chat-body iframe{width:100%!important;height:100%!important}
+.w-chat-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--mute);font-size:15px}
+.w-chat-lock{position:absolute;inset:42px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;background:linear-gradient(180deg,rgba(14,6,7,.6),rgba(14,6,7,.96)),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 28px,transparent 28px 56px)}
+.w-chat.open .w-chat-lock{display:none}
+.w-chat:not(.open) .w-chat-wait{visibility:hidden}
+.w-chat-lock svg{width:34px;height:34px;color:var(--gold)}
+.w-chat-lock p{color:var(--mute);font-size:15px;max-width:24em}
+.w-chat-lock p b{display:block;color:var(--ink);font:400 24px/1.1 Anton,Impact,sans-serif;margin-bottom:6px;text-transform:uppercase}
+.w-chat-lock small{color:var(--mute);font-size:13px}
+@media(min-width:1100px){
+  .w-shell{width:min(100%,calc((100svh - 290px) * 16 / 9 + 354px))}
+  .w-stage{grid-template-columns:minmax(0,1fr) 340px}
+  .w-chat{min-height:0}
+}
+/* why join */
+.w-perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.w-perk{display:flex;gap:12px;align-items:flex-start;padding:14px;background:rgba(14,6,7,.82);border:1px solid var(--line)}
+.w-perk svg{flex:none;width:26px;height:26px;color:var(--red2)}
+.w-perk b{display:block;font:700 17px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.w-perk span{color:var(--mute);font-size:14px;line-height:1.45}
+.w-trust{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin-top:12px;color:var(--mute);font-size:14px;text-align:center}
+.w-trust svg{width:15px;height:15px;vertical-align:-2px;margin-right:4px}
+.w-trust b{color:var(--ink)}
+.w-foot{display:flex;justify-content:center;align-items:center;gap:8px 26px;flex-wrap:wrap;margin-top:16px}
+.w-share{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);color:var(--ink);font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+.w-share:hover{border-color:var(--mute)}
+.w-share svg{width:18px;height:18px}
+/* sticky pay bar */
+.w-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(14,6,7,.94);backdrop-filter:blur(10px);border-top:1px solid rgba(227,38,45,.5);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.w-sticky.show{transform:none}
+.w-sticky span{font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.w-sticky span i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+.w-sticky .btn{min-height:44px;padding:0 18px;white-space:nowrap}
+body.has-sticky footer{padding-bottom:84px}
+.w-more{display:block;margin:0;width:max-content;font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);text-decoration:none}
 .w-more:hover{color:var(--ink)}
 
 @media(max-width:700px){
@@ -202,8 +260,11 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
   .w-sound{bottom:14px}
   .w-player:not(.is-live):not(.locked){aspect-ratio:auto;min-height:250px}
   .w-off{gap:4px}.w-off .k{font-size:13px}.w-off p{font-size:14px;line-height:1.45}
+  .w-perks{grid-template-columns:1fr}
+  .w-chat{min-height:380px}
+  .w-sticky span{font-size:15px}.w-st-x{display:none}
 }
-@media (prefers-reduced-motion:reduce){.w-head,.w-player,.w-bar{animation:none}}
+@media (prefers-reduced-motion:reduce){.w-head,.w-player,.w-bar,.w-chat{animation:none}.w-sticky{transition:none}}
 </style>
 <section class="hero" id="top">
   <div class="wrap">
@@ -217,6 +278,8 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
         <div class="hcd"><span id="heroCdL">First fight in</span><b id="heroCd">--:--:--</b><small id="heroWhen">22:00 UK time</small></div>
       </div>
 
+      <div class="w-stage">
+      <div class="w-main">
       <div class="w-player" id="player">
         <div class="w-feed" id="feedBox" aria-hidden="true"><canvas id="feed" width="1280" height="720"></canvas></div>
         <div class="w-live"><i aria-hidden="true"></i>Live</div>
@@ -262,7 +325,30 @@ body>section,body>footer,body>.ticker{position:relative;z-index:1}
         </div>
         <div class="ok" id="barOk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="barOkT">You're in for the whole night</span></div>
       </div>
-      <a class="w-more" href="#countdown">Fight card, schedule and more ↓</a>
+      </div>
+      <aside class="w-chat" id="chat" aria-label="Live chat">
+        <div class="w-chat-h">Live chat <span id="chatState">Pass holders</span></div>
+        <div class="w-chat-body" id="chatBody"><div class="w-chat-wait" id="chatWait">Chat opens when the party starts.</div></div>
+        <div class="w-chat-lock" id="chatLock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <p><b>Chat with everyone watching</b>Call every round, roast every bad decision and celebrate every finish with the UFC Access crew.</p>
+          <a class="btn payLink" href="#">Unlock chat · £2.50</a>
+          <small>Included with your pass for the whole night</small>
+        </div>
+      </aside>
+      </div>
+
+      <div class="w-perks">
+        <div class="w-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><div><b>Every fight called live</b><span>Real reactions from early prelims to the main event.</span></div></div>
+        <div class="w-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><b>One price, no subscription</b><span>£2.50 for the whole night. Nothing to cancel.</span></div></div>
+        <div class="w-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><b>Live chat with fans</b><span>Talk to everyone watching while the fights happen.</span></div></div>
+      </div>
+      <p class="w-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout by Stripe</span><span>Apple Pay · Google Pay · Card</span><span><b>460+</b> fight fans have joined since July</span></p>
+      <div class="w-foot">
+        <a class="w-more" href="#countdown">Fight card, schedule and more ↓</a>
+        <button class="w-share" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span id="shareT">Share with a mate</span></button>
+      </div>
+      <div class="w-sticky" id="sticky" aria-hidden="true"><span id="stickyT">Party starts 21:45 · 60 seconds free</span><a class="btn payLink" href="#" tabindex="-1">Full night · £2.50</a></div>
     </div>
   </div>
 </section>
@@ -1072,6 +1158,7 @@ const CONFIG={
   previewSeconds:60,
   paymentLink:'https://buy.stripe.com/bJe14meHi1BQgTo1UD28800',
   muxPlaybackId:'9wGay1CgYmlA00Tc1bf8xrAWTcp1wabM028GkY800QiCig',   // PUBLIC playback ID (never the stream key)
+  chatHandle:'',              // your Chatango group name, e.g. 'ufcaccess' (leave empty until the group exists)
   opensEarly:15*60e3          // party room opens 15 minutes before the first fight
 };
 const qs=new URLSearchParams(location.search);
@@ -1096,7 +1183,21 @@ const paid=()=>player.classList.contains('paid');
 document.querySelectorAll('.payLink').forEach(a=>{a.href=CONFIG.paymentLink;a.addEventListener('click',()=>{$('payNote').textContent='Opening secure Stripe checkout…'})});
 $('payBtn').textContent='Pay '+CONFIG.price+' to watch live';$('price').textContent=CONFIG.price;
 
+// live chat (Chatango), only for pass holders
+let chatOn=false;
+function openChat(){
+  const chat=$('chat');chat.classList.add('open');$('chatState').textContent="You're in";
+  if(chatOn||!CONFIG.chatHandle)return;chatOn=true;
+  const body=$('chatBody');$('chatWait').remove();
+  const sc=document.createElement('script');
+  sc.id='cid0020000'+String(Math.floor(Math.random()*1e10)).padStart(10,'0');
+  sc.setAttribute('data-cfasync','false');sc.async=true;sc.src='https://st.chatango.com/js/gz/emb.js';
+  sc.style.cssText='width:100%;height:100%;';
+  sc.text=JSON.stringify({handle:CONFIG.chatHandle,arch:'js',styles:{a:'e3262d',b:100,c:'FFFFFF',d:'FFFFFF',e:'0e0607',f:100,g:'F7F1EC',h:'0e0607',i:100,j:'F7F1EC',k:'e3262d',l:'e3262d',m:'e3262d',n:'FFFFFF',p:'10',q:'e3262d',r:100,ab:false,usricon:0,surl:0,cnrs:'0',fwtickm:1}});
+  body.appendChild(sc);
+}
 function setPaid(){
+  openChat();
   player.classList.remove('locked');player.classList.add('paid');bar.classList.add('paid');
   $('barOkT').textContent=`You're in. This device is unlocked until ${fT.format(new Date(evEnd))} UK time`;
   if(mux)try{mux.play()}catch(e){}
@@ -1210,6 +1311,26 @@ $('wall').addEventListener('keydown',e=>{
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
 });
 
+// sticky pay bar once the player scrolls out of view
+{
+  const st=$('sticky');let seen=true;
+  document.body.appendChild(st); // keep it above every section
+  const upd=()=>{
+    const show=!seen&&!paid()&&Date.now()<evEnd;
+    st.classList.toggle('show',show);st.setAttribute('aria-hidden',String(!show));
+    st.querySelector('a').tabIndex=show?0:-1;document.body.classList.toggle('has-sticky',show);
+    $('stickyT').innerHTML=live?'<i aria-hidden="true"></i>Live now<span class="w-st-x"> · watch the whole night</span>':`Starts ${fT.format(new Date(opens))}<span class="w-st-x"> · 60 seconds free</span>`;
+  };
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;upd()},{threshold:0}).observe(player);
+  setInterval(upd,2000);
+}
+// share with a mate
+$('shareBtn').addEventListener('click',async()=>{
+  const url=location.origin+location.pathname,data={title:'UFC Access · Live UFC watch party',text:`Watching ${ev.n} live with UFC Access. 60 seconds free:`,url};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}return}
+  try{await navigator.clipboard.writeText(url);$('shareT').textContent='Link copied'}catch(e){$('shareT').textContent=url}
+  setTimeout(()=>{$('shareT').textContent='Share with a mate'},2500);
+});
 if(hasPass())setPaid();
 else if(used>=CONFIG.previewSeconds){prevT.textContent='0:00';ring.style.strokeDashoffset='75.4';lock()}
 else{prevT.textContent=fmt(CONFIG.previewSeconds-used);ring.style.strokeDashoffset=String(75.4*used/CONFIG.previewSeconds)}
