@@ -1377,6 +1377,9 @@ function makeMux(){
   const m=mux;
   m.addEventListener('playing',()=>{if(m!==mux)return;lastPlay=Date.now();stall(false);setLive(true);if(locked()){silence();return}playing=true;box.removeAttribute('aria-hidden');player.classList.toggle('muted',!!m.muted)});
   m.addEventListener('timeupdate',()=>{if(m===mux&&!m.paused){lastPlay=Date.now();if(live)stall(false)}});
+  // the stream has loaded, so we are live, even if the paywall pauses it straight away
+  const seen=()=>{if(m!==mux)return;lastPlay=Date.now();stall(false);setLive(true);if(locked())silence()};
+  m.addEventListener('loadedmetadata',seen);m.addEventListener('loadeddata',seen);m.addEventListener('canplay',seen);
   m.addEventListener('play',()=>{if(locked())silence()});
   m.addEventListener('pause',()=>{if(m===mux)playing=false});
   m.addEventListener('waiting',()=>{if(m===mux){playing=false;if(live)stall(true)}});
