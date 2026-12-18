@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UFC Access · Live UFC watch party</title>
-<meta name="claude:search" content="A one-page website for UFC Access, a paid online watch party for UFC fight nights. It opens on an event-poster hero naming the next main event with a live countdown. Visitors see a live countdown to the next card's first fight, the upcoming UFC schedule in UK time, the main card, how the watch party works, passes and FAQs. A realistic 3D stadium with a packed crowd, an octagon under spotlights and a centre-hung screen playing animated UFC Access graphics stays behind the page and the camera moves as you scroll. Includes a tale of the tape with fighter records and stats, and a live tracker of tonight's early prelims, prelims and main card; dark red fight-night look with 3D spinning countdown blocks and fight-card names that fly in like a TV graphic.">
-<meta name="description" content="Watch every UFC fight night with live reactions from the UFC Access crew. 60 seconds free, then £2 for the whole night.">
+<meta name="description" content="Pair your own fight broadcast with live fan commentary and group chat. 60 seconds free, then £2 for the whole night.">
 <meta name="theme-color" content="#0e0607">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -60,7 +59,141 @@ posthog.init('phc_nq3QY8v8FbKkLJYqFz9qgATji3eAnTEoFF33LMHZ57Db',{
   before_send:function(ev){try{var pr=ev&&ev.properties;if(pr)['$current_url','$referrer','$initial_current_url'].forEach(function(k){if(typeof pr[k]==='string')pr[k]=pr[k].replace(/([?&])session_id=[^&#]*&?/,'$1').replace(/[?&]$/,'')})}catch(x){}return ev}
 });
 </script>
-</head>
+<style>/*Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:Oswald;src:url(data:font/woff;base64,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) format("woff");font-display:swap}
+:root{--portrait:url(ringside-0.webp)}</style>
+<style>:root{--cage:url(ringside-1.jpeg);--wraps:url(ringside-2.webp)}</style>
+<script>try{if(localStorage.getItem('ua_quiet')==='1')document.documentElement.classList.add('quiet')}catch{}</script>
+<style>
+.ufgrid{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:14px;margin:32px 0 18px}
+.ufgrid figure{margin:0;min-width:0}
+.ufpic{padding:0;position:relative;background:#161619;overflow:hidden;display:block;width:100%;height:clamp(205px,22vw,310px);border:1px solid #fff2;border-radius:6px;cursor:zoom-in}
+.ufpic img,.ufcage{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.ufcage{background:var(--cage) center/cover}
+.ufpic:hover :first-child{transform:scale(1.04)}
+.ufplus,#ufzoom button{position:absolute;right:10px;top:10px;background:#08080acc;color:white;font:22px/34px sans-serif;width:34px;border:1px solid #fff6;border-radius:50%;padding:0}
+.ufgrid figcaption,#ufname{font:600 clamp(17px,1.75vw,25px)/1.3 Oswald,sans-serif;text-transform:uppercase;margin:14px 0}
+.ufgrid small{display:block;color:var(--red2);font:700 12px/1.5 sans-serif;letter-spacing:.09em;margin-bottom:5px}
+.ufcredits{color:#c3c3cb;font:14px/1.9 sans-serif}.ufcredits summary{cursor:pointer}.ufcredits a{text-decoration:underline}
+#ufzoom{position:fixed;inset:0;margin:auto;padding:0;background:#111116;color:white;border:1px solid #444;max-width:95vw;border-radius:8px}
+#ufzoom::backdrop{background:#000e}#ufzoom img{display:block;max-width:93vw;max-height:76vh}#ufname{text-align:center}#ufzoom button{cursor:pointer;width:44px;line-height:42px}
+@media(max-width:900px){.ufgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ufpic{height:44vw}.ufgrid small{font-size:10px;letter-spacing:.03em}}
+</style><style>
+#walk #portrait{inset:50% auto auto max(38%,calc(50% - 170px));width:min(66vw,1050px);aspect-ratio:1200/673;transform:translateY(-50%);background:url(ringside-3.webp) center/contain no-repeat;mask-image:linear-gradient(to right,transparent,#000 10%,#000 91%,transparent),linear-gradient(transparent,#000 4%,#000 68%,transparent);mask-composite:intersect}
+body #walk:before{background:none}#walk #glow{opacity:.25}
+#walk .walk-copy{max-width:39%}
+#walk .walk-title{font-size:min(7.2vw,91px)}
+@media(max-width:1050px){
+#walk #portrait{inset:76px auto auto 50%;width:min(112vw,800px);transform:translateX(-50%);mask-image:linear-gradient(#000 65%,transparent)}
+body #walk .wrap{padding-top:calc(68px + min(54vw,390px))!important;min-height:0!important}
+#walk .walk-copy{max-width:100%;margin:0 auto;text-align:center;padding:0 0 30px}
+#walk .walk-title{font-size:clamp(48px,13vw,78px);margin:12px 0 18px}
+#walk .walk-copy p{margin-inline:auto}
+#walk .walk-links{justify-content:center}
+body #walk #motion{bottom:50%;right:0;margin:0;transform:translateY(50%);width:36px;height:36px}
+#walk .walk-foot>a{display:none}
+}
+</style><style>
+main .cta{--bell:url(ringside-4.webp);background:linear-gradient(90deg,#060609d9,transparent 74%),var(--bell) center 23%/cover no-repeat;text-align:left;padding:clamp(80px,10vw,165px) 0}
+main .cta:before{display:none}
+main .cta h2{max-width:7em;font-size:clamp(58px,7vw,106px)}
+main .cta p{max-width:min(420px,44vw);margin:19px 0 30px}
+main .cta .btn{background:#ce1429;color:white}
+@media(max-width:760px){main .cta{background-size:cover,auto 78vw;background-position:center,74% top;background-color:#07080b;background-image:linear-gradient(0deg,#07080b calc(100% - 77vw),transparent calc(100% - 38vw)),var(--bell);padding:56vw 0 56px}main .cta p{max-width:360px}}
+</style></head>
 <body>
 <div class="stage" id="stage" aria-hidden="true">
   <div class="oct-bg">
@@ -103,15 +236,18 @@ nav a:hover{color:var(--ink)}
 nav .btn{min-height:44px;padding:0 20px;color:#fff;font-size:16px}
 @media(max-width:760px){nav a:not(.btn){display:none}}
 </style>
+<a class="skip" href="#top">Skip to party room</a>
 <header id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top"><i aria-hidden="true"></i>UFC <span>Access</span></a>
-    <nav aria-label="Main">
+    <a class="logo" href="#"><i aria-hidden="true"></i>UFC <span>Access</span></a>
+    <button id="navMenu" aria-expanded="false" aria-label="Open navigation" aria-controls="siteNav" type="button"><i></i></button>
+    <nav id="siteNav" aria-label="Main">
       <a href="#card">Fight card</a>
       <a href="#schedule">Schedule</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Passes</a>
-      <a class="btn" href="#top">Watch live</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="#top">Party room</a>
     </nav>
   </div>
 </header>
@@ -299,7 +435,28 @@ body.has-sticky footer{padding-bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){.w-head,.w-player,.w-bar,.w-chat{animation:none}.w-sticky{transition:none}}
 </style>
-<section class="hero" id="top">
+<main>
+<section id="walk" hidden aria-label="Next watch party">
+  <div id="portrait" aria-hidden="true"></div>
+  <div id="glow" aria-hidden="true"></div>
+  <div class="air" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="walk-copy">
+      <div class="walk-label" id="walkEvent"></div>
+      <div class="walk-title"><span id="redName"></span><span id="whiteName"></span></div>
+      <p>Watch the fights on your TV. Join us for live commentary and chat, from the first walkout to the final bell.</p>
+      <div class="walk-links"><a href="#top">Enter party room <b aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M4 4h12v12"/></svg></b></a><a href="#picks">Make picks <b aria-hidden="true">↓</b></a></div>
+    </div>
+    <div class="walk-foot">
+      <button id="motion" type="button" aria-label="Pause effects" aria-pressed="false"><i aria-hidden="true"></i></button>
+      <div class="walk-date">First fight · UK<strong id="walkDate"></strong></div>
+      <div class="walk-location">Location<strong id="walkCity"></strong></div>
+      <div>First fight in<strong id="walkClock"></strong></div>
+      <a href="#top">Scroll to enter <i aria-hidden="true">↓</i></a>
+    </div>
+  </div>
+</section>
+<section class="hero" id="top" tabindex="-1">
   <div class="lights" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="w-shell">
@@ -318,13 +475,13 @@ body.has-sticky footer{padding-bottom:84px}
         <div class="w-feed" id="feedBox" aria-hidden="true"><canvas id="feed" width="1280" height="720"></canvas></div>
         <div class="w-live"><i aria-hidden="true"></i>Live</div>
         <div class="w-recon" role="status"><i aria-hidden="true"></i>Reconnecting…</div>
-        <div class="w-prev" aria-live="polite">
+        <div class="w-prev" aria-live="off">
           <svg class="w-ring" viewBox="0 0 30 30" aria-hidden="true"><circle class="bgc" cx="15" cy="15" r="12"/><circle class="fg" id="ringFg" cx="15" cy="15" r="12" stroke-dasharray="75.4" stroke-dashoffset="0"/></svg>
           Free preview <b id="prevT">1:00</b>
         </div>
         <button class="w-sound" id="soundBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Tap for sound</button>
 
-        <div class="w-off" id="off" aria-live="polite">
+        <div class="w-off" id="off" aria-live="off">
           <div class="k" id="offK">The party goes live in</div>
           <div class="w-spin" aria-hidden="true"></div>
           <div class="t" id="offT">--:--:--</div>
@@ -336,15 +493,15 @@ body.has-sticky footer{padding-bottom:84px}
             <h2 id="wallTitle">Your free preview has ended</h2>
             <div class="w-price" id="price">£2</div>
             <p class="fx" data-gbp="2" hidden></p>
-            <p id="wallDesc">Pay once to watch the rest of the night live.</p>
+            <p id="wallDesc">Pay once for the rest of tonight’s live commentary and chat.</p>
             <ul>
-              <li>Every fight tonight, from early prelims to the main event</li>
+              <li>Live reactions from prelims to the main event</li>
               <li>This device is remembered, so you can leave and come back</li>
               <li>Apple Pay, Google Pay or card, through Stripe</li>
             </ul>
             <a class="btn payLink" id="payBtn" href="#">Pay £2 to watch live</a>
             <a class="w-month monthLink" href="#">Or every fight night for £5 a month</a>
-            <p class="w-auto" id="autoGo" hidden>Taking you to secure checkout in <b id="autoN">5</b>… <button type="button" id="autoStay">Stay here</button></p>
+            <p class="w-auto" id="autoGo" hidden>Checkout in <b id="autoN">5</b>… <button type="button" id="autoStay">Stay here</button></p>
             <div class="w-note" id="payNote" role="status"></div>
             <button class="w-restore" id="restoreBtn" type="button" aria-expanded="false" aria-controls="rest">Already paid on another device?</button>
             <form class="w-rest" id="rest">
@@ -376,16 +533,17 @@ body.has-sticky footer{padding-bottom:84px}
       </div>
 
       <div class="w-perks">
-        <div class="w-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><div><b>Every fight called live</b><span>Real reactions from early prelims to the main event.</span></div></div>
-        <div class="w-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><b>One price, no subscription</b><span>£2 for the whole night. Nothing to cancel.</span></div></div>
+        <div class="w-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><div><b>Live commentary</b><span>Real reactions from early prelims to the main event.</span></div></div>
+        <div class="w-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><b>One-night pass</b><span>£2 for the whole night. Nothing to cancel.</span></div></div>
         <div class="w-perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><b>Live chat with fans</b><span>Talk to everyone watching while the fights happen.</span></div></div>
       </div>
       <p class="w-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout by Stripe</span><span>Apple Pay · Google Pay · Card</span><span><b>460+</b> fight fans have joined since July</span></p>
       <div class="w-foot">
-        <a class="w-more" href="#countdown">Fight card, schedule and more ↓</a>
+        <a class="w-more" href="#countdown">Fight times and picks</a>
+        <a id="scoreLink" href="#judge" hidden>Score a fight</a>
         <button class="w-share" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span id="shareT">Share with a mate</span></button>
       </div>
-      <div class="w-sticky" id="sticky" aria-hidden="true"><span id="stickyT">Party starts 21:45 · 60 seconds free</span><a class="btn payLink" href="#" tabindex="-1">Full night · £2</a></div>
+      <div role="region" aria-label="Fight pass" class="w-sticky" id="sticky" aria-hidden="true"><span id="stickyT">Party starts 21:45 · 60 seconds free</span><a class="btn payLink" href="#" tabindex="-1">Full night · £2</a></div>
     </div>
   </div>
 </section>
@@ -435,12 +593,13 @@ body.has-sticky footer{padding-bottom:84px}
 .track-st b{color:var(--ink)}
 @media(max-width:560px){.seg{padding:6px 8px}.seg b{font-size:13px}.seg small{font-size:12px}}
 </style>
-<section class="cd" id="countdown" aria-live="polite">
+<section class="cd" id="countdown">
   <div class="wrap">
     <div class="rv">
       <div class="cd-ev" id="cdLabel">First fight in</div>
       <h2 id="cdTitle">UFC Fight Night: Rodriguez vs Garcia</h2>
       <p class="when" id="cdWhen">First fight <b>Sat 16 Jan, 22:00</b> UK time · Main card <b>Sun 17 Jan, 01:00</b></p>
+      <button id="nextCalendar" type="button" class="save-time">Add to calendar</button>
     </div>
     <div class="rv">
       <div class="clock" role="timer" aria-label="Countdown to first fight">
@@ -530,12 +689,35 @@ body.has-sticky footer{padding-bottom:84px}
 .bout.main .vs{animation:vsglow 2.4s ease-in-out infinite}
 @keyframes vsglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
 </style>
-<section class="sec" id="card">
+<div class="arrival" id="arrival" aria-label="Watch party times">
+  <div class="arrival-stage">
+    <div class="arena-photo" aria-hidden="true"></div>
+    <div class="arena-veil" aria-hidden="true"></div>
+    <div class="portal" aria-hidden="true">
+      <svg viewBox="0 0 600 600" fill="none" stroke="currentColor">
+        <defs><polygon id="cageEdge" points="179,8 421,8 592,179 592,421 421,592 179,592 8,421 8,179"/></defs>
+        <use href="#cageEdge" stroke-width="1"/>
+        <use href="#cageEdge" stroke-width="8" stroke-dasharray="70 378" opacity=".5"/>
+        <use href="#cageEdge" stroke-width="4" stroke-dasharray="1 12" transform="translate(24 24) scale(.92)"/>
+      </svg>
+    </div>
+    <div class="arrival-copy wrap">
+      <p class="tiny-label"><span></span> Fight night <i></i> UK time</p>
+      <h2>From the first <em>bell.</em></h2>
+      <div class="milestones">
+        <div><span>Room opens</span><strong id="timeDoors"></strong><small id="dayDoors"></small></div>
+        <div><span>First fight</span><strong id="timeFirst"></strong><small id="dayFirst"></small></div>
+        <div><span>Main card</span><strong id="timeMain"></strong><small id="dayMain"></small></div>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="sec" id="card" data-first="2027-01-16T22:00:00Z">
   <div class="wrap">
     <div class="rv">
       <div class="kick">UFC Fight Night · American Airlines Center, Dallas</div>
-      <h2>The full card</h2>
-      <p class="intro">13 fights are booked so far. Prelims from 10pm on Saturday 16 January and the main card from 1am UK time. The party room opens before the first walkout.</p>
+      <h2>Fight card</h2>
+      <p class="intro">Compare the headliners, then pick your winners across all 13 matchups.</p>
     </div>
     <div class="tape rv">
       <div class="tape-top">
@@ -550,6 +732,38 @@ body.has-sticky footer{padding-bottom:84px}
         <div class="tr"><b>Orthodox</b><span>Stance</span><b>Southpaw</b></div>
       </div>
     </div>
+<div class="pick-panel" id="picks" hidden>
+  <div class="pick-intro">
+    <div class="kick">Fan picks</div>
+    <h3>Who takes it?</h3>
+    <p id="pickHint">Tap a fighter to pick the winner. Tap again to undo. Your picks stay on this device.</p>
+  </div>
+  <div class="pick-counter">
+    <span id="pickCount" role="status"></span>
+    <progress id="pickMeter" aria-label="Fights picked" value="0"></progress>
+  </div>
+  <button class="action" type="button" id="pickReview" disabled>View my picks <span aria-hidden="true">→</span></button>
+</div>
+<div id="pickFilters" class="pick-filters" role="group" aria-label="Filter fight card" hidden>
+  <button type="button" data-filter="all" aria-pressed="true">All fights</button>
+  <button type="button" data-filter="main" aria-pressed="false">Main card</button>
+  <button type="button" data-filter="open" aria-pressed="false">Unpicked</button>
+</div>
+<p id="picksComplete" hidden>You've picked every fight. View your card to save it.</p>
+<p id="cardUpdate" hidden>The matchup list for the next event is on its way.</p>
+<div class="pick-end" hidden><button type="button" class="action" id="pickEnd">View my picks</button></div>
+<dialog id="slip" aria-labelledby="slipTitle">
+  <div class="slip-title"><h3 id="slipTitle">My fight picks</h3><button type="button" class="close-round" aria-label="Close picks" id="closePicks" autofocus>×</button></div>
+  <div id="slipEvent"></div>
+  <ol id="slipList"></ol>
+  <div class="slip-actions">
+    <button type="button" id="exportSlip" class="action">Save image ↓</button>
+    <button type="button" id="copySlip" class="action secondary">Copy picks</button>
+    <button type="button" id="editSlip" class="action secondary">Edit</button>
+  </div>
+  <p role="status" id="pickStatus"></p>
+  <textarea id="copyFallback" aria-label="Pick list to copy" readonly hidden></textarea>
+</dialog>
     <div class="stage-h rv"><h3>Main card</h3><span>Sun 17 Jan · 01:00 UK</span></div>
     <div class="bouts" id="bouts" style="margin-top:20px">
       <div class="bout main rv"><span class="f">Yair Rodriguez<small>#8 featherweight</small></span><span class="vs">VS</span><span class="f">Steve Garcia<small>19-6-0 · #10 featherweight</small></span><span class="div">Featherweight · Main event</span></div>
@@ -569,7 +783,33 @@ body.has-sticky footer{padding-bottom:84px}
       <div class="bout rv"><span class="f">Steven Asplund</span><span class="vs">VS</span><span class="f">Gokhan Saricam</span><span class="div">Heavyweight</span></div>
       <div class="bout rv"><span class="f">Sam Hughes</span><span class="vs">VS</span><span class="f">Karolina Kowalkiewicz</span><span class="div">Women's strawweight</span></div>
     </div>
-    <p class="src">Card and rankings from UFC.com; tale of the tape figures shown only where two sources agree. Checked 14 December 2026. Bouts can change before fight week. Advantage shown in red where a number is higher.</p>
+<section class="judge" id="judge" hidden aria-labelledby="judgeTitle">
+  <div class="judge-head">
+    <div><div class="kick">Fan scorecard</div><h3 id="judgeTitle">How did you score it?</h3></div>
+    <button id="judgeOpen" class="action secondary" type="button" aria-controls="desk" aria-expanded="false">Score a fight</button>
+  </div>
+  <div id="desk" hidden>
+    <div class="judge-settings">
+      <label class="tiny-label" for="matchChoice">Fight<select id="matchChoice"></select></label>
+      <div class="judge-length" role="group" aria-label="Number of rounds">
+        <button type="button" data-rounds="3">3 rounds</button>
+        <button type="button" data-rounds="5">5 rounds</button>
+      </div>
+    </div>
+    <div class="totals">
+      <div><span id="scoreNameA"></span><b id="totalA">–</b></div>
+      <div><b id="totalB">–</b><span id="scoreNameB"></span></div>
+    </div>
+    <div id="rounds"></div>
+    <div class="judge-result">
+      <p id="judgeLine" role="status"></p>
+      <button id="scoreCopy" type="button" class="action secondary">Copy score</button>
+    </div>
+    <textarea id="scoreText" aria-label="Your score to copy" readonly hidden></textarea>
+    <p id="scoreNote">Tap a score for each completed round. Tap again to clear it. These are your own scores and are saved on this device.</p>
+  </div>
+</section>
+    <p class="src">Card and rankings from UFC.com; tale of the tape figures shown only where two sources agree. Checked 14 December 2026. Bouts can change before fight week. Highlighted figures show the higher value.</p>
   </div>
 </section>
 
@@ -598,10 +838,11 @@ body.has-sticky footer{padding-bottom:84px}
   <div class="wrap">
     <div class="rv">
       <div class="kick">Upcoming UFC events</div>
-      <h2>Every fight night, every party</h2>
+      <h2>Up next</h2>
       <p class="intro">All times are UK time and show when the first fight of the night starts. The party room opens 15 minutes before.</p>
     </div>
-    <div class="sched" id="sched"></div>
+    <div class="deck"><span id="positionText" aria-live="polite"></span><button data-dir="-1" aria-label="Previous event" aria-controls="sched">←</button><button data-dir="1" aria-label="Next event" aria-controls="sched">→</button></div>
+    <div class="sched" tabindex="0" aria-label="Upcoming events" id="sched"></div>
     <p class="src">Schedule from UFC.com, ESPN and Paramount+, checked 14 December 2026. Cards and times can change.</p>
   </div>
 </section>
@@ -617,7 +858,9 @@ body.has-sticky footer{padding-bottom:84px}
 .rv:nth-child(2){transition-delay:.12s}.rv:nth-child(3){transition-delay:.24s}.rv:nth-child(4){transition-delay:.36s}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="sec" id="how">
+<section class="sec" id="archive" aria-labelledby="archTitle"><div class="wrap"><div class="kick">Photo archive</div><h2 id="archTitle">Inside the Octagon</h2><div class="ufgrid"><figure><button type="button" aria-label="Enlarge Izquierdo vs Madadi" data-label="Izquierdo vs Madadi" class="ufpic"><img src="ringside-5.jpeg" loading="lazy" alt=""><span class="ufplus" aria-hidden="true">+</span></button><figcaption><small>2012 · Fight night</small>Izquierdo vs Madadi</figcaption></figure><figure><button type="button" aria-label="Enlarge Conor McGregor" data-label="Conor McGregor" class="ufpic"><img src="ringside-6.jpeg" loading="lazy" alt=""><span class="ufplus" aria-hidden="true">+</span></button><figcaption><small>2015 · London, UK</small>Conor McGregor</figcaption></figure><figure><button type="button" aria-label="Enlarge Liddell vs Franklin" data-label="Liddell vs Franklin" class="ufpic"><img src="ringside-7.jpeg" loading="lazy" alt=""><span class="ufplus" aria-hidden="true">+</span></button><figcaption><small>2010 · Vancouver</small>Liddell vs Franklin</figcaption></figure><figure><button type="button" aria-label="Enlarge Guida vs Aurélio" data-label="Guida vs Aurélio" class="ufpic"><span class="ufcage"></span><span class="ufplus" aria-hidden="true">+</span></button><figcaption><small>2007 · Las Vegas</small>Guida vs Aurélio</figcaption></figure></div><details class="ufcredits"><summary>Photo credits &amp; licences</summary>Archived photographs via Wikimedia Commons. Display crops use the licences linked below. The Guida vs Aurélio photo also appears in the backgrounds.<br><a href="https://commons.wikimedia.org/wiki/File:Yoislandy_Izquierdo_VS_Reza_Madadi_at_UFC_148.jpg" target="_blank" rel="noopener">Izquierdo vs Madadi</a> by Judokickbox · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:McGregor_London_2015.jpg" target="_blank" rel="noopener">Conor McGregor</a> by Andrius Petrucenia · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Chuck_Liddell_vs._Rich_Franklin_UFC_115.jpg" target="_blank" rel="noopener">Liddell vs Franklin</a> by Bad intentionz · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:UFC_74_Respect_Bout.jpg" target="_blank" rel="noopener">Guida vs Aurélio</a> by Lee Brimelow · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></details></div></section>
+<dialog id="ufzoom" aria-labelledby="ufname"><form method="dialog"><button autofocus aria-label="Close photograph">×</button></form><img alt=""><p id="ufname"></p></dialog>
+<script>(()=>{const d=document.querySelector('#ufzoom');document.querySelectorAll('.ufpic').forEach(b=>b.onclick=()=>{d.querySelector('img').src=b.querySelector('img')?.src||getComputedStyle(b).getPropertyValue('--cage').trim().slice(4,-1).replace(/["']/g,'');d.querySelector('p').textContent=b.dataset.label;d.showModal()});d.onclick=e=>{if(e.target===d)d.close()}})()</script><section class="sec" id="how">
   <div class="wrap">
     <div class="rv">
       <div class="kick">How it works</div>
@@ -625,7 +868,7 @@ body.has-sticky footer{padding-bottom:84px}
     </div>
     <div class="steps">
       <div class="step rv"><b aria-hidden="true">1</b><i aria-hidden="true"></i><h3>Grab a pass</h3><p>Pick a single fight night or go monthly and never miss a card.</p></div>
-      <div class="step rv"><b aria-hidden="true">2</b><i aria-hidden="true"></i><h3>Get your link</h3><p>Your private party link lands in your inbox before the first fight.</p></div>
+      <div class="step rv"><b aria-hidden="true">2</b><i aria-hidden="true"></i><h3>Return to the room</h3><p>After checkout, return to the party on the same browser and device.</p></div>
       <div class="step rv"><b aria-hidden="true">3</b><i aria-hidden="true"></i><h3>Fights on, party on</h3><p>Put the fights on your own TV or app, join the room, and react to every round together.</p></div>
     </div>
   </div>
@@ -660,7 +903,7 @@ body.has-sticky footer{padding-bottom:84px}
         <div class="price">£2<small>per event</small></div>
         <p class="fx" data-gbp="2" hidden></p>
         <ul><li>Entry to one UFC watch party</li><li>60-second free preview first</li><li>Early prelims to main event</li><li>Pay once, this device is remembered</li></ul>
-        <a class="btn ghost" href="#top">Watch tonight for £2</a>
+        <a class="btn ghost payLink" href="#">Get the £2 pass</a>
       </div>
       <div class="plan best rv">
         <span class="tg">Best value</span>
@@ -689,7 +932,7 @@ details p{color:var(--mute);padding:0 0 22px;animation:up .4s both}
     <div class="rv"><div class="kick">FAQ</div><h2>Questions</h2></div>
     <div class="faq rv">
       <details><summary>Do you show the fights?</summary><p>No. You watch the fights on your own TV or streaming subscription, and the UFC Access party runs alongside them.</p></details>
-      <details><summary>How do I get in?</summary><p>Once you've bought a pass, you'll get a private link to the party room by email before the first fight.</p></details>
+      <details><summary>How do I get in?</summary><p>Stripe sends you back here after payment. Use the same browser and device to join the party.</p></details>
       <details><summary>Which events do you cover?</summary><p>Every UFC event, from numbered cards to Fight Nights. A monthly pass gets you into every party that month.</p></details>
       <details><summary>Can I cancel my monthly pass?</summary><p>Yes, any time. You keep access until the end of the month you've paid for.</p></details>
     </div>
@@ -710,17 +953,553 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="cta">
   <div class="wrap rv">
     <h2>Don't watch alone</h2>
-    <p>Grab your pass and your link will be waiting before the first walkout.</p>
-    <a class="btn" href="#top">Watch live</a>
+    <p>Bring your own fight broadcast. We’ll bring the commentary and the live chat.</p>
+    <a class="btn" href="#top">Party room</a>
   </div>
 </section>
+</main>
 <footer>
   <div class="wrap">
     <p>© <span id="yr">2026</span> UFC Access. Independent fan watch party, not affiliated with or endorsed by the UFC. No fight footage is shown.</p>
-    <p><a href="#top">Back to top</a></p>
+    <p><a href="#">Back to top</a></p>
   </div>
 </footer>
 
+<style>
+:root{--bg:#090a0c;--bg2:#131418;--mute:#c0c1c6;--line:#ffffff28;--red:#ec2336;--red2:#ff4454;--gold:#efc780;--ink:#faf9f6}
+#hdr{background:linear-gradient(#050507d9,transparent)}
+#hdr.solid{background:#08090bed}
+#hdr:after{content:"";position:absolute;bottom:0;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--read,0))}
+.logo,h2,h3,.poster,.price,.hcd b,.ev .d b{font-family:Oswald,Impact,sans-serif}
+.logo{transform:skew(-8deg);gap:5px;letter-spacing:-.04em;font-size:24px}
+.logo i{clip-path:polygon(22% 0,53% 0,31% 100%,0 100%,22% 0,69% 0,100% 0,78% 100%,47% 100%,69% 0);margin-right:5px}
+nav a,.btn,.walk-label,.walk-foot,.walk-links a,.deck button,.kick{font:800 12px/1.2 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.btn,.walk-links a{border-radius:3px;text-decoration:none}
+nav .btn{font-size:12px;min-height:40px}
+nav a.current{color:white;text-decoration:underline var(--red) 3px;text-underline-offset:8px}
+#walk{position:relative;isolation:isolate;overflow:hidden;background:#060608}
+#walk[hidden],body:has(#player:is(.is-live,.locked,.paid)) #walk{display:none}
+#portrait{position:absolute;inset:0;z-index:-2;background:var(--portrait) center 34%/cover;transform:translateY(var(--drift,0px)) scale(var(--zoom,1))}
+#walk:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#07080b 0%,transparent 40%),linear-gradient(90deg,#050609bb,transparent 79%)}
+#walk .wrap{display:flex;flex-direction:column;min-height:max(680px,96svh);padding-top:105px}
+.walk-copy{margin:auto 0;padding:28px 0 48px;max-width:58%}
+.walk-label{display:flex;align-items:center;gap:13px;color:#fff;letter-spacing:.17em}
+.walk-label:before,.kick:before{content:"";display:inline-block;width:33px;height:3px;background:var(--red)}
+.kick:before{margin:0 10px 3px 0}
+.walk-title{font:400 min(9vw,135px)/1.06 Oswald,sans-serif;text-transform:uppercase;letter-spacing:-.05em;transform:skew(-6deg);margin:16px 0 26px 1%;overflow-wrap:anywhere}
+.walk-title span{display:block;animation:arrive .8s cubic-bezier(.2,.8,.25,1) both}
+.walk-title span+span{animation-delay:.12s}
+.walk-title em{font:inherit;color:var(--red);font-size:.65em;margin-right:.22em;letter-spacing:-.07em}
+@keyframes arrive{from{opacity:0;clip-path:inset(0 100% 0 0);translate:-26px}to{opacity:1;clip-path:inset(0);translate:0}}
+.walk-copy p{font:500 17px/1.52 system-ui;color:#dedee2;max-width:430px}
+.walk-links{display:flex;gap:12px;margin-top:26px}
+.walk-links a{display:flex;align-items:center;justify-content:center;padding:0 24px;min-height:52px;gap:14px;border:1px solid #ffffff63;background:#09090a70;transition:background .25s}
+.walk-links a:first-child{background:var(--red);border-color:transparent}
+.walk-links a:hover,.deck button:hover{background:white;color:#0a0909}
+.walk-links b{font-size:20px}
+.walk-foot{display:flex;align-items:center;gap:clamp(22px,6vw,98px);border-top:1px solid #ffffff40;padding:23px 0 29px;color:#b4b5bc;font-size:10px;letter-spacing:.16em}
+.walk-foot strong{display:block;color:white;font:400 23px/1.4 Oswald,sans-serif;letter-spacing:0;margin-top:6px}
+.walk-foot a{margin-left:auto;text-decoration:none;display:flex;align-items:center;gap:13px}
+.walk-foot i{font:22px Arial;color:white;animation:bounce 1.6s infinite alternate}
+@keyframes bounce{to{translate:0 7px}}
+#top{padding-top:35px}
+body:has(#walk[hidden],#player:is(.paid,.locked,.is-live)) #top{padding-top:86px}
+body:has(#walk:not([hidden])):not(:has(#player:is(.paid,.locked,.is-live))) .w-sticky:not(.past){display:none}
+.sec{background:linear-gradient(110deg,#090a0cf5,#090a0ca8)}
+.sec h2{letter-spacing:-.038em;font-size:clamp(38px,6vw,82px);line-height:1.12}
+.tape,.step,.bout,.plan,.ev{border-radius:5px;background:linear-gradient(115deg,#202126,#101115);border-color:var(--line)}
+.tape{background:linear-gradient(115deg,#45131b,#111216 45%,#141a24)}
+.tr{position:relative}
+.tr s{position:absolute;bottom:0;height:3px;width:37%;transform:scaleX(var(--fill));transform-origin:left;background:var(--red2)}
+.tr s:last-child{right:0;transform-origin:right;background:#ced9ef}
+.tape:not(.in) .tr s{transform:scaleX(0)}
+.tr s{transition:transform 1.1s .28s}
+.deck{display:flex;gap:9px;margin-top:28px}
+.deck button{background:#17181c;color:white;border:1px solid var(--line);width:50px;height:44px;font-size:21px;cursor:pointer}
+#sched{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:var(--red) #212227;margin:17px 0 0;padding:0 0 24px}
+#sched .ev{display:flex;flex:0 0 min(82vw,355px);flex-direction:column;align-items:start;justify-content:space-between;scroll-snap-align:start;position:relative;overflow:hidden;gap:20px;min-height:375px;padding:26px;background:linear-gradient(0deg,#111216 14%,#111216dd 49%,#090a0c38),var(--portrait) 69% center/cover;opacity:1;transform:none!important}
+#sched .ev:nth-child(even){background-position:30%,94% center;background-size:cover,auto 145%}
+#sched .ev.next{border-color:var(--red)}
+#sched .d{text-align:left;border:0;display:flex;align-items:baseline;gap:9px}
+#sched .d b{font-size:68px}
+#sched .t{text-align:left;border:0;padding:0}
+#sched .t b{display:inline;margin:0 10px}
+#sched h3{font-size:27px;line-height:1.2}
+.plan{border-top:4px solid var(--red);background:linear-gradient(130deg,#39131a,#121216 55%)}
+.plan.best{background:linear-gradient(130deg,#393023,#121216 60%);border-color:var(--gold)}
+.plan:after{content:"";display:block;height:30px;margin-top:24px;border-top:1px dashed #ffffff70;background:repeating-linear-gradient(90deg,#ffffff73 0 2px,transparent 2px 4px,#ffffff73 4px 5px,transparent 5px 9px,#ffffff73 9px 13px,transparent 13px 15px) left bottom/96px 18px no-repeat}
+@media(max-width:760px){
+#walk .wrap{min-height:max(670px,94svh);padding-top:95px}
+#portrait{background-position:67% top}
+#walk:before{background:linear-gradient(0deg,#07080b 2%,#07080bd9 32%,transparent 88%),linear-gradient(90deg,#06060880,transparent)}
+.walk-copy{margin:auto 0 0;max-width:100%;padding-bottom:36px}
+.walk-title{font-size:16vw;margin:12px 0 19px 2%}
+.walk-label{font-size:10px;letter-spacing:.1em}
+.walk-copy p{font-size:15px;max-width:340px}
+.walk-links{gap:8px;margin-top:20px}
+.walk-links a{padding:0 13px;font-size:10px;gap:7px;min-height:48px}
+.walk-foot{gap:23px;font-size:9px;padding:18px 0 24px;flex-wrap:wrap}
+.walk-foot strong{font-size:17px}
+.walk-foot div:nth-child(2),.walk-foot a{display:none}
+.logo{font-size:19px}
+nav .btn{padding:0 12px;font-size:10px}
+.sec{padding:60px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+.js .rv:not(.bout,.ev){transform:translateY(34px);transition:opacity .6s,transform .75s}
+.js .rv.in:not(.bout,.ev){transform:none}
+@supports(animation-timeline:view()){
+.sec h2{animation:cut linear both;animation-timeline:view();animation-range:entry 0% cover 31%}
+@keyframes cut{from{clip-path:inset(0 100% 0 0);translate:-25px}to{clip-path:inset(0);translate:0}}
+}}
+@media(prefers-reduced-motion:reduce){.js .rv,.js .bout.rv>*{opacity:1!important;transform:none!important}}
+#sched .d{clip-path:none;background:transparent;padding:0;align-items:center}
+#sched .d small{padding:5px 8px;background:#101114dc;border-left:3px solid var(--red);color:white}
+#sched .t{display:block;line-height:1.8}
+#sched .t b{font:400 19px Oswald,sans-serif}
+#sched .ev{border-left:1px solid var(--line)}
+#sched .ev:after{pointer-events:none}
+#pricing .plan:after{position:static;opacity:1;pointer-events:none;flex:none}
+#hdr{background:linear-gradient(#050507f5,#05050766 78%,transparent)}
+#hdr.solid{background:#08090bf5}
+.walk-links b{font-family:Arial,sans-serif;font-variant-emoji:text}
+@media(max-width:360px){.walk-links a{font-size:9px;padding:0 10px}}
+</style>
+<style>/* Ringside • Header, poster and accessible motion settings */
+.skip{position:fixed;top:4px;left:8px;z-index:90;translate:0 -130%;background:white;color:black;padding:14px}
+.skip:focus{translate:0}
+html{scroll-padding-top:76px}
+#hdr .wrap{min-height:76px}
+#hdr .logo{font:400 26px/1 Oswald,sans-serif;letter-spacing:-.04em}
+#hdr .logo i{height:25px;width:30px}
+#hdr .logo span{color:#ff364d}
+#hdr nav a:not(.btn){font-size:11px;color:#eae9ed}
+#hdr nav a:not(.btn):hover{color:#ff5969}
+#hdr nav{gap:30px}
+#hdr nav .btn{height:43px;clip-path:none;min-width:128px}
+#navMenu{display:none}
+.walk-copy{position:relative}
+#walk .walk-links a:first-child,#hdr .btn,.btn:not(.ghost),.action:not(.secondary):enabled,.ticker{background-color:#ce1429}
+#walk .walk-links a:first-child:hover,.action:not(.secondary):enabled:hover{color:#111;background:#fafafa}
+#walk .walk-label{font-size:12px}
+.walk-foot{position:relative}
+#motion{position:absolute;bottom:100%;right:0;margin-bottom:20px;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff75;background:#0c0d1285;color:white;border-radius:50%}
+#motion i{width:11px;height:14px;border:solid white;border-width:0 4px}
+#motion[aria-pressed=true] i{border-width:8px 0 8px 12px;border-color:transparent transparent transparent white;translate:2px 0}
+#motion:hover{background:#ce1429}
+#walk .walk-foot .walk-date{display:block}
+#glow{position:absolute;z-index:-1;right:-10%;top:0;width:56%;height:100%;background:radial-gradient(ellipse at 65% 68%,#ff291f50,transparent 54%);mix-blend-mode:screen;pointer-events:none;transition:translate .5s ease-out}
+.air{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;mask-image:linear-gradient(to left,black 30%,transparent 80%)}
+.air i{position:absolute;inset:0;background-image:radial-gradient(ellipse 1.3px 2.3px at 17% 43%,#ffb48a,transparent),radial-gradient(ellipse 1.4px 2.5px at 63% 58%,#ff4234,transparent),radial-gradient(circle 1px at 80% 85%,#ffe2c6,transparent);background-size:273px 309px;animation:embers 13s linear infinite;opacity:0}
+.air i:nth-child(2){animation-delay:-5s;background-size:376px 433px}
+.air i:nth-child(3){animation-delay:-8s;background-size:445px 502px}
+@keyframes embers{0%{translate:-5% 55%}25%,60%{opacity:.68}100%{translate:10% -48%;opacity:0}}
+@media(max-width:900px){
+ #hdr .wrap{min-height:66px;gap:12px}
+ #hdr .logo{font-size:21px;margin-right:auto;flex-shrink:0}
+ #hdr .logo i{height:22px;width:24px}
+ #hdr nav{gap:0;order:2}
+ #hdr nav .btn{height:39px;min-width:0;min-height:39px;padding:0 14px;font-size:10px}
+ #navMenu{order:3;width:44px;height:44px;display:grid;place-items:center;background:transparent;border:0;cursor:pointer;flex-shrink:0}
+ #navMenu i{border:solid white;border-width:2px 0;height:9px;width:24px}
+ #hdr nav a:not(.btn){display:none}
+ #hdr.expanded{background:#0b0c10}
+ #hdr.expanded nav{position:absolute;top:100%;left:0;width:100%;background:#0b0c10;box-shadow:0 30px 40px #0009;max-height:calc(100svh - 68px);overflow:auto;display:flex;flex-direction:column;align-items:stretch;padding:4px 20px 22px}
+ #hdr.expanded nav a:not(.btn){display:flex;padding:15px 0;border-top:1px solid var(--line);font-size:14px}
+ #hdr.expanded nav .btn{margin-top:10px}
+ #hdr.expanded #navMenu i{transform:rotate(45deg);height:0;border-width:2px 0 0;position:relative}
+ #hdr.expanded #navMenu i:before{content:'';position:absolute;left:0;top:-2px;width:100%;height:2px;background:white;rotate:90deg}
+}
+@media(max-width:760px){
+ #walk .walk-foot .walk-location{display:none}
+ #motion{bottom:50%;translate:0 50%;margin:0;width:42px;height:42px}
+ #walk .walk-foot{gap:25px}
+ #walk .walk-label{font-size:10px}
+ #walk .walk-title{margin:12px 0 19px 3%}
+ #walk .walk-copy p{max-width:330px}
+ #walk .wrap{min-height:max(650px,96svh)}
+ #walk .walk-links a{font-size:10px;padding:0 14px}
+ #walk .walk-links b{font-size:18px}
+}
+@media(max-width:380px){
+ #hdr .wrap{gap:5px;padding:0 11px}
+ #hdr .logo{font-size:18px}
+ #hdr .logo i{width:20px;height:19px}
+ #hdr nav .btn{padding:0 9px}
+ #walk .walk-links a{font-size:9px;padding:0 8px;letter-spacing:.045em}
+ #walk .walk-foot{gap:13px}
+ #walk .walk-foot strong{font-size:15px}
+ #walk .walk-foot div{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ #glow,.air,.lights,.stage{display:none}
+ .w-player{animation:none}
+}
+html.quiet{scroll-behavior:auto}
+html.quiet *,html.quiet *::before,html.quiet *::after{animation:none!important;transition:none!important}
+html.quiet #glow,html.quiet .air,html.quiet .lights,html.quiet .stage{display:none}
+html.quiet .rv,html.quiet .bout.rv>*{transform:none!important;opacity:1!important}
+html.streaming .lights,html.streaming .stage,html.streaming .grain{display:none}
+html.streaming .w-player{animation:none}
+#walk .walk-title em{color:#ff3349}
+#wbar,.w-chat,.w-card{border-color:var(--line)}
+#top .w-off{isolation:isolate;background:#08090a;overflow:hidden}
+#top .w-off:before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(#0004,#05050799 36%,#06070aab 72%,#0b0b0fdb),var(--cage) center center/cover;animation:pushin 22s ease-in-out alternate infinite}
+@keyframes pushin{to{transform:scale(1.11)}}
+#off .t,.tn b,.tr b,.face b,.track-bar b,.step b,.price,.w-card h2,.w-card h3{font-family:Oswald,Impact,sans-serif}
+#off .t{line-height:1.19;letter-spacing:-.025em}
+#off p{color:#eee;max-width:36ch;line-height:1.5}
+#off .k{color:#fff}
+#top .w-player{border:1px solid #ffffff38;border-radius:5px}
+#top .w-chat{background:#101115f7;border-radius:5px}
+#top .w-chat-lock{background:linear-gradient(180deg,#10111599,#111215)}
+#top .w-bar{background:#121317}
+#top .w-perk{background:#141519bf;border-color:var(--line)}
+#countdown{background:linear-gradient(95deg,#0d0e13db,#090a10b3)}
+#countdown .cd-ev{font:800 12px Arial,sans-serif;letter-spacing:.14em;color:#ff6474}
+#cdTitle{margin:14px 0 20px;letter-spacing:-.035em;line-height:1.1}
+#nextCalendar{margin-top:20px}
+#countdown .sw{animation:none}
+#countdown .face{clip-path:none;background:linear-gradient(160deg,#24252b,#101115);border:1px solid #ffffff38;border-bottom:3px solid var(--red);border-radius:4px;gap:7px}
+#countdown .face small{font:700 11px Arial,sans-serif;color:#bfc0c9}
+#countdown .face b{text-shadow:none}
+#countdown .coin i{display:none}
+#countdown .coin.spin{animation:digit .42s ease-out}
+@keyframes digit{from{transform:translateY(-4px) rotateX(20deg);opacity:.75}}
+#countdown .face.back{display:none}
+#countdown .unit{width:clamp(60px,10vw,108px)}
+#countdown .track{background:#0e1014cc}
+#sampleDialog{padding:30px;max-width:min(430px,92vw);background:#101115;border:1px solid #ffffff47;color:white}
+#sampleDialog p{margin:20px auto;color:#cfcfd6}
+#sampleDialog::backdrop{background:#020305ce}
+/* Card and prediction sheet */
+[hidden]{display:none!important}
+#card.pending :is(.intro,.tape,.bouts,.stage-h,.src){display:none}
+.pick-panel,.pick-filters,.pick-end,.slip-actions,.slip-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pick-panel{margin:38px 0 18px;padding:26px 28px;gap:20px;border:1px solid #ffffff28;border-left:4px solid var(--red);background:linear-gradient(105deg,#19191dfa,#101115dd)}
+.pick-intro{flex:1 1 440px}
+.pick-intro h3{font-size:clamp(29px,4vw,42px)}
+.pick-intro p,#picksComplete{font-size:15px;color:#cfd1d6;line-height:1.45;margin-top:11px}
+.pick-counter{display:grid;gap:12px;min-width:125px}
+#pickCount,.pick-filters button,.action,.save-time,.tiny-label,.slip-title button{font:800 12px/1.2 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#pickMeter{width:100%;height:5px;border:0;appearance:none;background:#38393f;accent-color:var(--red)}
+#pickMeter::-webkit-progress-bar{background:#38393f}
+#pickMeter::-webkit-progress-value{background:var(--red);transition:width .2s ease}
+.action,.pick-filters button,.save-time,.close-round{color:white;background:var(--red);padding:0 19px;border:1px solid transparent;border-radius:3px;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:10px;touch-action:manipulation}
+.action:disabled{background:#38393d;color:#ccc;cursor:default}
+.action.secondary,.pick-filters button,.save-time,.close-round{background:#121317d9;border-color:#ffffff42}
+.pick-filters{gap:7px;margin-bottom:25px}
+.pick-filters button{color:#cfd1d6;min-height:44px;padding:0 15px}
+.pick-filters button[aria-pressed=true],.action:enabled:hover,.save-time:hover{color:#0d0d10;background:#faf9f6}
+.pick-end{justify-content:center;margin:28px auto}
+#card .stage-h{margin-top:32px;border-bottom:1px solid var(--line);align-items:center}
+#card .stage-h h3{font-size:30px}
+#card .stage-h span{color:#cbccd0;text-transform:none;letter-spacing:.02em;font:500 15px/1.4 system-ui,sans-serif}
+#card .bouts{gap:9px}
+#card .bout{padding:9px;gap:5px 9px;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);background:#111216e8;transform:none!important;perspective:none}
+#card .bout.main{border:1px solid #ec233680;background:linear-gradient(100deg,#290b10,#101115 55%,#181e2a)}
+#card .bout .vs{background:none;color:#aaabb3;clip-path:none;font:400 italic 21px Oswald,sans-serif;width:38px;height:38px;box-shadow:none;animation:none}
+#card .bout .f{border:1px solid transparent;position:relative;background:transparent;color:white;font:400 clamp(21px,2.5vw,34px)/1.18 Oswald,sans-serif;text-align:left;border-radius:3px;min-height:76px;height:100%;padding:12px 14px 12px 53px;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation}
+#card .bout.main .f{font-size:clamp(24px,3.6vw,50px)}
+#card .sm .f{font-size:clamp(18px,1.6vw,23px)}
+#card .bout .f:nth-child(3){text-align:right;padding:12px 53px 12px 14px}
+#card .bout .f:before{content:"";border:1px solid #ffffff63;border-radius:50%;height:23px;width:23px;position:absolute;top:50%;left:14px;translate:0 -50%;font:700 16px/23px Arial;text-align:center}
+#card .bout .f:nth-child(3):before{right:14px;left:auto}
+#card .bout .f[aria-pressed=true]:before{content:"✓";background:#fff;color:#17171c;border-color:#fff}
+#card .bout .f[aria-pressed=true]{background:linear-gradient(100deg,#a41226,#6f0b19);border-color:#ff5364}
+#card .bout .f:nth-child(3)[aria-pressed=true]{background:linear-gradient(100deg,#173565,#234f98);border-color:#83b9ff}
+#card .bout .div{font:600 11px/1.4 system-ui;letter-spacing:.08em;margin:4px auto}
+#card .bout .f small{font:500 13px/1.3 system-ui;color:#dadbe1;letter-spacing:.02em;text-transform:none}
+#card .bout .f[aria-pressed=true] small{color:white}
+@media(hover:hover){#card .bout .f:hover{border-color:white}}
+#card .bout:focus-within{opacity:1}
+#card .bout:focus-within>*{opacity:1;transform:none}
+#card .bout .f:focus-visible{outline:2px solid white;outline-offset:2px}
+#card .src{max-width:86ch;margin:30px auto 0;font-size:14px;line-height:1.55;text-align:center}
+body:has(dialog[open]){overflow:hidden}
+#slip{background:#111216;color:var(--ink);width:min(520px,94vw);padding:24px;border:1px solid #ffffff3d;border-top:4px solid var(--red);border-radius:5px;max-height:86svh;overscroll-behavior:contain}
+#slip::backdrop{background:#030408de;backdrop-filter:blur(8px)}
+.slip-title{justify-content:space-between;flex-wrap:nowrap}
+.slip-title h3{font-size:32px}
+.slip-title .close-round{font:28px/1 Arial;width:46px}
+#slipEvent,#pickStatus{color:var(--mute);font-size:15px;margin-top:10px}
+#slipList{padding:0;list-style:none;max-height:41svh;overflow:auto;scrollbar-color:#555 #18191e}
+#slipList li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 8px 12px 0;border-bottom:1px solid var(--line);font:400 19px/1.25 Oswald;text-transform:uppercase}
+#slipList small{font:14px/1.35 system-ui;color:#ccced5;text-align:right;text-transform:none}
+.slip-actions .action{flex:auto;padding:0 11px}
+#copyFallback{width:100%;height:110px;margin-top:10px}
+@media(max-width:630px){
+ .pick-panel{padding:20px 15px;gap:16px 10px;justify-content:space-between}
+ .pick-counter{min-width:95px;flex:1}
+ #pickReview{padding:0 12px;font-size:11px}
+ .pick-filters button{padding:0 9px;font-size:10px;flex:auto}
+ #card .bout,#card .bout.main,#card .bouts.sm .bout{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:6px;padding:6px}
+ #card .bout .f,#card .bout .f:nth-child(3){padding:40px 6px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(17px,5vw,22px)}
+ #card .bout .f:before,#card .bout .f:nth-child(3):before{top:9px;left:50%;right:auto;translate:-50% 0;width:19px;height:19px;font-size:14px;line-height:19px}
+ #card .bout .f small{font-size:12px}
+ #card .bout .vs{width:22px;font-size:16px}
+ #slip{padding:16px}
+}
+/* Event posters */
+#schedule{background:linear-gradient(180deg,#0a0b0ff5,#0b0b10e0)}
+#schedule .intro{max-width:54ch}
+#positionText{font:400 19px Oswald,sans-serif;letter-spacing:.02em;margin-right:10px;color:#ddd}
+.deck{align-items:center;justify-content:end}
+.deck button:disabled{cursor:default;opacity:.38;background:#17181c;color:#fff}
+#sched{scrollbar-width:thin;scroll-padding:0;gap:12px}
+#sched .ev{isolation:isolate;min-height:465px;flex:0 0 min(80vw,355px);justify-content:flex-start;padding:25px 23px;gap:14px;background:#101114}
+#sched .ev:before{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(180deg,#04040755,#0a0b0e52 26%,#090a0df7 60%),var(--art,var(--portrait)) var(--pos,70% 40%)/cover;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+#sched .ev:nth-child(3n+2){--art:var(--wraps);--pos:54% 28%}
+#sched .ev:nth-child(3n){--art:var(--cage);--pos:center 10%}
+#sched .ev:nth-child(4){--pos:90% center}
+#sched .ev:nth-child(4):before,#sched .ev:nth-child(5):before{filter:grayscale(1)}
+#sched .ev:hover:before,#sched .ev:focus-within:before{transform:scale(1.075)}
+#sched .d{margin-bottom:auto;gap:12px}
+#sched .d b{font:400 65px/1.1 Oswald,sans-serif;letter-spacing:-.04em}
+#sched .d small{font:700 13px Arial;letter-spacing:.08em}
+#sched .badge{font:700 10px/1.4 Arial;letter-spacing:.09em;position:absolute;top:30px;right:20px;background:#c9172b}
+#sched .meta{font:14px/1.5 system-ui;color:#cfd1d8}
+#sched .t{font:600 11px/1.35 Arial;color:#ccced5;letter-spacing:.05em}
+#sched .t b{vertical-align:middle}
+#sched h3{font:400 28px/1.2 Oswald;letter-spacing:-.02em}
+#sched .save-time{width:100%;background:#ffffff0a}
+.save-time:before{content:'+';font-size:20px;font-weight:400}
+#sched .save-time:hover{background:white;color:#121215}
+#schedule .deck button{border-radius:3px}
+@media(min-width:850px){#schedule .deck{margin-top:-64px;margin-bottom:40px}}
+@media(max-width:640px){
+ #sched .ev{min-height:425px;padding:20px}
+ #sched .d b{font-size:53px}
+ #sched .badge{top:23px;right:12px}
+ #sched h3{font-size:25px}
+ #schedule .deck{justify-content:flex-start}
+}
+#how{background:linear-gradient(110deg,#0a0a0eed 35%,#0b0d10bd 80%),var(--wraps) right 45%/cover}
+#how .step{background:#0e0f13c4;padding:26px;border-radius:4px;overflow:hidden}
+#how .step i{display:none}
+#how .step b{font:400 44px/1.2 Oswald;position:static;display:block;margin-bottom:24px;color:#ff5265}
+#how .step b:before{content:"0"}
+#pricing .plans{gap:22px}
+#pricing .plan{border:1px solid #ffffff42;border-top:4px solid var(--red);background:radial-gradient(ellipse at 90% 5%,#ba202c55,transparent 48%),#141418}
+#pricing .plan.best{border-top-color:var(--gold);background:radial-gradient(ellipse at 90% 5%,#e1a95c40,transparent 48%),#151416;box-shadow:none}
+#pricing .plan h3{font-size:28px}
+#pricing .plan .price{font-size:clamp(65px,7vw,98px);line-height:1.13;letter-spacing:-.04em}
+#pricing .price small{letter-spacing:0}
+#pricing .plan .tg{position:absolute;right:20px;top:28px;font:800 10px Arial}
+#pricing .best .btn{color:#111;background:#f3cc90}
+#pricing .plan .btn{clip-path:none}
+#pricing .plan li:before{content:'✓';clip-path:none;background:none;color:#ff6172;top:0;font-weight:900}
+#pricing .best li:before{color:#eec17f}
+#pricing .plan:not(.best) .btn{background:#c7192c}
+#pricing .plan .btn:hover{background:white;color:#0c0d12}
+#pricing .plan:after{background-size:136px 18px;opacity:.85}
+#pricing .note{font-size:15px}
+#faq{background:#0b0c0fe8}
+#faq .faq{max-width:none}
+#faq summary{font:400 clamp(19px,2vw,27px)/1.3 Oswald,Impact,sans-serif;letter-spacing:0}
+#faq details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#faq details p{max-width:75ch}
+#faq details[open] summary{color:#ff6374}
+.cta{background:linear-gradient(180deg,#0a0b0f68,#090a0dc4),var(--cage) center center/cover;padding:clamp(80px,11vw,160px) 0}
+.cta h2{font-size:clamp(50px,8vw,125px);letter-spacing:-.035em}
+.cta p{font-size:17px}
+.cta .btn{color:white}
+footer{position:relative;background:#08090d}
+@media(max-width:440px){
+ #pricing .plan .tg{position:static}
+ #pricing .plan{padding:24px}
+ #pricing .price small{font-size:16px}
+}
+main{position:relative;z-index:1}
+main>.ticker{position:relative}
+#top:focus{outline:none}
+#top .w-head{gap:14px}
+#top .w-head .hcd:not(.live){display:none}
+#top .w-chat-lock p b{font:400 26px/1.22 Oswald,sans-serif;letter-spacing:-.02em}
+#top .w-chat-lock p{max-width:30ch}
+#top .w-chat-lock small{line-height:1.4}
+#top .w-head .poster{line-height:1.2}
+#top .w-head .pn{overflow-wrap:anywhere}
+#top .w-off .t{font-size:clamp(33px,7.6vw,84px);letter-spacing:-.045em}
+#top .w-off.soon .t{font-size:clamp(26px,5vw,44px)}
+#top .w-more{text-decoration:none}
+#top .w-more:after{content:' ↓'}
+#top .w-wall:not([aria-hidden=false]){visibility:hidden}
+#top .w-player.locked .w-wall{visibility:visible}
+#walk .walk-links svg{vertical-align:middle}
+#walk .walk-copy .walk-links{align-items:stretch}
+#walk .walk-foot strong{font-variant-numeric:tabular-nums}
+#card .kick{line-height:1.5}
+#card .tape{margin-top:30px}
+#card .tn b{line-height:1.2;letter-spacing:-.025em}
+#card .tn.r small{color:#a3c8ff}
+#card .tn em{font:600 15px/1.55 system-ui;letter-spacing:.06em;text-transform:uppercase}
+#card .tr b:last-of-type{text-align:right}
+#card .tr b.adv:last-of-type{color:#a3c8ff}
+#card .tr s:last-child{background:#8cb7fa}
+#card .tr span{font:600 12px/1.4 Arial,sans-serif}
+#card .tr{padding:14px 0}
+#how .step p,#faq details p{line-height:1.55}
+#countdown{background:linear-gradient(180deg,#090a0cf0,#090a0ce0);padding:52px 0;border-bottom:none;backdrop-filter:none}
+#countdown #track{margin-top:30px}
+#countdown #cdTitle{font-size:clamp(30px,4vw,50px)}
+#countdown .clock{gap:10px}
+#countdown .when{font-size:16px}
+#countdown .unit{max-width:min(19vw,106px)}
+#countdown .cd-ev{color:#ff6376}
+#countdown .face b{font-size:clamp(24px,5vw,52px)}
+#countdown .face small{font-size:10px}
+#countdown .face{gap:4px}
+#countdown .unit{width:clamp(59px,12vw,104px)}
+#arrival{position:relative;background:#08090d}
+.arrival-stage{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;text-align:center;min-height:clamp(440px,67svh,830px)}
+.arena-photo,.arena-veil,.portal{position:absolute;inset:0;pointer-events:none}
+.arena-photo{background:var(--cage) center 50%/cover;z-index:-3}
+.arena-veil{background:linear-gradient(0deg,#090a0c 0%,#0a0a0d6e 28%,#090a0c22 60%,#090a0c 100%);z-index:-2}
+.portal{display:grid;place-items:center;z-index:-1;color:#ffffff52}
+.portal svg{width:min(67vw,68svh);opacity:.55}
+.arrival-copy{width:100%;padding:62px 20px}
+.arrival-copy p{display:flex;justify-content:center;align-items:center;gap:13px;letter-spacing:.22em;text-shadow:0 3px 12px #000}
+.arrival-copy p span{width:22px;height:3px;background:var(--red)}
+.arrival-copy p i{display:inline-block;height:13px;width:1px;background:#ff566b;transform:rotate(22deg)}
+.arrival-copy h2{font-size:clamp(54px,8.5vw,145px);line-height:1.06;transform:skew(-5deg);letter-spacing:-.05em;margin:18px auto 45px;max-width:14em;text-shadow:0 12px 28px #050507c4}
+.arrival-copy h2 em{color:#ff3048;font-style:normal}
+.milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:min(720px,100%);margin:auto;align-items:center}
+.milestones div{display:grid;gap:8px;background:#090a0dc9;border-top:2px solid #ffffff6b;border-radius:2px;padding:24px 6px}
+.milestones div:first-child{border-color:var(--red)}
+.milestones strong{font:400 clamp(36px,4.8vw,64px)/1.15 Oswald;letter-spacing:-.05em}
+.milestones span{font:800 11px/1.3 Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.milestones small{font:500 15px/1.4 system-ui,sans-serif;color:#c8c8ce}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+   html:not(.quiet):not(.streaming) #arrival{height:155svh;min-height:780px;view-timeline:--passage}
+   html:not(.quiet):not(.streaming) .arrival-stage{position:sticky;top:0;height:100svh}
+   .arena-photo,.portal,.arrival-copy h2,.milestones div{animation:approach linear both;animation-timeline:--passage;animation-range:entry 0% exit 100%}
+   .portal{animation-name:iris}
+   .arrival-copy h2{animation-name:bill;animation-range:entry 30% contain 38%}
+   .milestones div{animation-name:times;animation-range:entry 58% contain 30%}
+   .milestones div:nth-child(2){animation-range:entry 67% contain 50%}
+   .milestones div:nth-child(3){animation-range:entry 78% contain 69%}
+   @keyframes approach{from{transform:scale(1.04)}to{transform:scale(1.65)}}
+   @keyframes iris{0%{transform:scale(.55) rotate(-22deg);opacity:0}40%{opacity:1}80%,100%{transform:scale(3.4) rotate(11deg);opacity:0}}
+   @keyframes bill{from{opacity:0;translate:0 50px;scale:.87}to{opacity:1;translate:0 0;scale:1}}
+   @keyframes times{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
+   html.streaming .arrival-stage *,html.quiet .arrival-stage *{animation:none}
+ }
+}
+@media(max-width:760px){
+ .arrival-copy h2{font-size:clamp(54px,15vw,92px);max-width:7em;margin-bottom:34px}
+ .arrival-copy p{font-size:10px;letter-spacing:.14em}
+ .milestones div{padding:20px 2px}
+ .milestones span{letter-spacing:.04em;font-size:10px}
+ .milestones small{font-size:12px}
+ .milestones strong{font-size:clamp(29px,8.6vw,46px)}
+ .portal svg{width:105vw}
+ #top .w-chat:not(.open){height:286px;min-height:286px}
+ #top .w-chat:not(.open) .w-chat-lock{gap:8px;padding:12px}
+ #top .w-chat-lock p b{font-size:20px}
+ #top .w-chat:not(.open) .w-chat-lock svg{width:22px;height:22px}
+ #top .w-chat-lock p{font-size:14px;max-width:40ch}
+ #top .w-chat-lock small{font-size:12px}
+ #top .w-perks{display:none}
+ #top .w-trust{padding-top:10px}
+ #top .w-head .tag{font-size:13px;letter-spacing:.08em}
+ #top .w-head .belt{font-size:14px;letter-spacing:.045em}
+ #top .w-head .poster{font-size:clamp(26px,7vw,40px)}
+ #card .tn em{font-size:12px}
+ #card .tn small{font-size:12px}
+ #card .tn b{font-size:clamp(19px,5vw,28px)}
+ #card .tr{grid-template-columns:1fr 64px 1fr;gap:7px}
+ #card .tr s{width:34%}
+ #card .tr span{font-size:10px}
+ #card .tr b{font-size:clamp(15px,4.5vw,24px)}
+}
+@media(max-width:360px){
+ #top .w-chat:not(.open){height:318px;min-height:318px}
+ #card .tape{padding:18px 12px}
+ #card .tr{grid-template-columns:1fr 50px 1fr;gap:4px}
+ .milestones span{font-size:9px}
+ .milestones small{font-size:11px}
+}
+@media(max-height:570px){
+ html:not(.quiet):not(.streaming) #arrival{height:auto;min-height:0}
+ html:not(.quiet):not(.streaming) .arrival-stage{position:relative;height:auto}
+ #arrival .arrival-stage *{animation:none}
+ .arrival-stage{min-height:0}
+}
+/* The pass choice must fit even when the player is shorter than the checkout panel. */
+#top #player.locked{aspect-ratio:auto;min-height:0;height:auto}
+#top #player.locked .w-wall{position:relative;inset:auto;padding:clamp(9px,2vw,22px);background:linear-gradient(145deg,#090a0eb5,#240d12bb)}
+#top .w-card{display:flex;flex-direction:column;width:min(470px,100%);padding:22px;background:#111216f5;border:1px solid #ffffff45;border-top:3px solid var(--red);border-radius:4px}
+#top .w-card h2{line-height:1.2;font-size:clamp(23px,3vw,32px)}
+#top .w-card .w-price{font-family:Oswald;line-height:1.13}
+#top .w-card .w-auto{order:-1;margin:0 0 16px!important;padding:0 9px 0 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;border-radius:3px;background:#ffffff0f;border:1px solid #ffffff24}
+#top .w-auto button{color:#fff;text-underline-offset:4px}
+#top .w-note:empty{display:none}
+#top .w-restore{padding:7px 3px;line-height:1.35;min-height:40px}
+#top .w-card ul{font-size:14px;gap:4px}
+#top .w-card .btn{flex-shrink:0;clip-path:none;min-height:48px}
+#top .w-card .w-month{line-height:1.4;margin:16px auto 0}
+#top .w-card p{line-height:1.45}
+@media(max-width:760px),(max-height:740px){
+ #top .w-card{padding:14px}
+ #top .w-card ul{display:none}
+ #top .w-card .w-price{font-size:42px}
+ #top .w-card .w-auto{font-size:14px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #top .w-head{display:none}
+ #top .w-player.locked .w-wall{padding:6px}
+ #top .w-card .w-price,#top .w-card #wallDesc{display:none}
+ #top .w-card h2{font-size:22px;margin-bottom:10px}
+ #top .w-card .w-auto{margin-bottom:10px!important}
+ #top .w-card .w-month{margin-top:9px}
+ #top .w-player:not(.locked){max-height:calc(100svh - 94px)}
+ #top .w-player:not(.is-live):not(.locked){max-height:none}
+}
+.judge{margin-top:30px;padding:26px 28px;background:linear-gradient(110deg,#101115ee 20%,#16181ecc),var(--cage) center/cover;border:1px solid #ffffff38;border-radius:4px}
+.judge-head,.judge-result,.judge-settings,.judge-length{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.judge-head h3{font-size:clamp(24px,3.5vw,38px)}
+.judge .kick{margin-bottom:5px}
+.judge-settings{align-items:flex-end;margin:24px 0 20px;border-top:1px solid var(--line);padding-top:20px}
+.judge-settings label{display:grid;gap:9px;flex:1 1 350px;color:#c8cacf}
+#matchChoice{font:500 16px/1.4 system-ui,sans-serif;background:#101115;border:1px solid #ffffff55;border-radius:4px;padding:0 12px;height:48px;width:100%;max-width:100%;color:white}
+.judge-length{gap:4px}
+.judge-length button,#rounds button{appearance:none;font:700 14px/1.2 Arial;color:#d7dae2;background:#ffffff07;border:1px solid #ffffff2e;border-radius:3px;cursor:pointer;min-height:48px;touch-action:manipulation}
+.judge-length button{font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:0 14px}
+.judge-length button[aria-pressed=true],#rounds button[aria-pressed=true]{background:#fff;color:#121214}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.totals div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:linear-gradient(90deg,#75111e,#42101b);border-top:3px solid #ff344a}
+.totals div:last-child{background:linear-gradient(90deg,#12254d,#1c407a);border-color:#82adff;text-align:right}
+.totals span{font:400 clamp(18px,2.4vw,32px)/1.15 Oswald,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.totals b{font:400 clamp(30px,4.5vw,54px)/1.2 Oswald;flex:none}
+#rounds>div{display:grid;grid-template-columns:45px repeat(5,1fr);gap:6px;align-items:center;margin-top:8px}
+#rounds span{font:400 21px Oswald;color:#cbced6}
+#rounds button[aria-pressed=true]:nth-child(-n+3){background:#ad1226;color:white;border-color:#ff5365}
+#rounds button[aria-pressed=true]:nth-child(n+5){background:#204781;color:white;border-color:#99bdff}
+#rounds button:hover{border-color:#fff}
+.judge-result{margin-top:23px}
+#judgeLine{font-weight:700;line-height:1.4}
+#scoreNote{color:var(--mute);font-size:14px;margin-top:16px}
+#scoreLink{color:white;font:700 13px/1.4 Arial;text-transform:uppercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red2)}
+#scoreText{width:100%;height:92px}
+#card.pending .judge{display:none}
+@media(max-width:600px){
+ .judge{padding:18px 12px}
+ .judge-head .action{width:100%}
+ .judge-length{width:100%}
+ .judge-length button{flex:1}
+ #matchChoice{padding:0 5px}
+ .totals div,.totals div:last-child{flex-direction:column;padding:13px 5px;text-align:center;gap:4px}
+ .totals div:last-child b{order:2}
+ .totals span{font-size:17px}
+ #rounds>div{grid-template-columns:23px repeat(5,minmax(0,1fr));gap:4px}
+ #rounds button{font-size:clamp(11px,3.1vw,15px);padding:0 1px}
+ #rounds span{font-size:16px}
+ #judgeLine{font-size:15px}
+ .judge-result{gap:10px}
+}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
@@ -796,7 +1575,7 @@ function tickClock(){
 
 const trackBar=$('trackBar'),trackMark=$('trackMark'),trackSt=$('trackSt'),track=$('track');
 let trackFor=null;
-const dur=ms=>{const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m}m`};
+const dur=ms=>{const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);if(h>=24)return Math.floor(h/24)+'d '+(h%24)+'h';return h?`${h}h ${m%60}m`:`${m}m`};
 function updTrack(e,now){
   if(!e||!e.st){track.style.display='none';return}
   track.style.display='';
@@ -812,13 +1591,14 @@ function updTrack(e,now){
   else trackSt.textContent='That\'s a wrap for this card.';
 }
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.classList.add('done'),1000)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
-function observe(els){els.forEach(el=>{if(el.matches('.bout,.ev,.plan,.step'))el.classList.add('tl');io?io.observe(el):el.classList.add('in','done')})}
+function observe(els){els.forEach(el=>{if(el.matches('.plan,.step'))el.classList.add('tl');io?io.observe(el):el.classList.add('in','done')})}
 
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   let cur=null;
   const off=()=>{if(cur){cur.style.transform='';cur.classList.remove('on');cur=null}};
   document.addEventListener('pointermove',e=>{
+    if(document.documentElement.classList.contains('quiet'))return off();
     const el=e.target.closest('.tl.done');
     if(el!==cur)off();
     if(!el)return;
@@ -1142,9 +1922,9 @@ function hero3d(){
   env.perf=dt=>{
     if(level>1)return;fpsN++;fpsT+=dt;
     if(fpsN>=90){const ms=fpsT/fpsN*1000;fpsN=0;fpsT=0;
-      if(ms>30&&level===0){level=1;r.setPixelRatio(1);if(crowd)crowd.count=Math.floor(CN*.6);if(flashes)flashes.visible=false}
-      else if(ms>30&&level===1){level=2;key.castShadow=false;beams.forEach(b=>b.visible=false);heads.forEach((h,i)=>{if(i%2){h.m.visible=false;h.g.visible=false}});if(crowd)crowd.count=Math.floor(CN*.4)}
-      else if(ms<=30)level=2;}
+      if(ms>46&&level===0){level=1;r.setPixelRatio(1);if(crowd)crowd.count=Math.floor(CN*.6);if(flashes)flashes.visible=false}
+      else if(ms>46&&level===1){level=2;key.castShadow=false;beams.forEach(b=>b.visible=false);heads.forEach((h,i)=>{if(i%2){h.m.visible=false;h.g.visible=false}});if(crowd)crowd.count=Math.floor(CN*.4)}
+      else if(ms<=46)level=2;}
   };
   let lastT=0;
   env.update=t=>{const dt=Math.min(.1,Math.max(0,t-lastT));lastT=t;env.tick.forEach(f=>f(dt,t));if(dt>0)env.perf(dt)};
@@ -1172,7 +1952,7 @@ function hero3d(){
     const rad=Math.min(18,cur[0]*(small?1.35:1)),ang=cur[3]+Math.sin(t*.09)*.55+mx*.4;
     cam.position.set(Math.sin(ang)*rad,cur[1]+my*1.6,Math.cos(ang)*rad);
     cam.lookAt(0,cur[2],0);
-    const p=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.8||1)));
+    const p=Math.min(1,Math.max(0,(scrollY-hero.offsetTop)/(hero.offsetHeight*.8||1)));
     dim.style.opacity=(p*(small?.74:.7)).toFixed(3);
     const vw=host.clientWidth,vh=host.clientHeight;
     if(cam.view&&cam.view.enabled){cam.clearViewOffset()}
@@ -1183,22 +1963,54 @@ function hero3d(){
     r.render(scene,cam);
   }
   const root=document.documentElement;
-  if(calm){
-    let q=0;const still=()=>{q=0;for(let k=0;k<60;k++)frame(t0+2000)};
-    still();addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(still)},{passive:true});
-    setTimeout(still,2500);
-    root.classList.add('gl');return;
+  // Suspend GPU work whenever playback, data saving or the motion setting takes priority.
+  let raf=0,previous=-Infinity;
+  function loop(now){
+    if(now-previous>=1000/30-1){frame(now);previous=now}
+    raf=requestAnimationFrame(loop);
   }
-  let raf=0;
-  const loop=now=>{frame(now);raf=requestAnimationFrame(loop)};
-  const run=()=>{if(!raf&&!document.hidden)raf=requestAnimationFrame(loop)};
-  const stop=()=>{cancelAnimationFrame(raf);raf=0};
-  document.addEventListener('visibilitychange',()=>document.hidden?stop():run());
-  run();
-  requestAnimationFrame(()=>root.classList.add('gl'));
+  function syncArena(){
+    const enabled=arenaEnabled();
+    root.classList.toggle('gl',enabled);
+    if(enabled&&!raf){previous=-Infinity;raf=requestAnimationFrame(loop)}
+    if(!enabled&&raf){cancelAnimationFrame(raf);raf=0;dim.style.opacity='0'}
+  }
+  addEventListener('ua:render',syncArena);
+  syncArena();
 }
-const start3d=()=>setTimeout(()=>{try{hero3d()}catch(err){console.warn('3D off',err)}},700);
-if(document.readyState==='complete')start3d();else addEventListener('load',start3d,{once:true});
+const arenaMedia=matchMedia('(prefers-reduced-motion: reduce)');
+let arenaStarted=false,arenaVisible=false;
+function arenaEnabled(){
+  return arenaVisible && !arenaMedia.matches && !document.hidden &&
+    !document.documentElement.classList.contains('quiet') &&
+    !$('player').classList.contains('is-live') &&
+    !navigator.connection?.saveData;
+}
+function refreshArena(){
+  if(!arenaStarted&&arenaEnabled()&&window.THREE){
+    arenaStarted=true;
+    try{hero3d()}catch(err){console.warn('Using static arena',err)}
+  }
+  dispatchEvent(new Event('ua:render'));
+}
+if('IntersectionObserver' in window){
+  // No frames needed above the party room, or behind opaque sections.
+  const visibleSections=new Set();
+  const stageObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.isIntersecting)visibleSections.add(entry.target);
+      else visibleSections.delete(entry.target);
+    }
+    arenaVisible=visibleSections.size>0;
+    refreshArena();
+  },{rootMargin:'0px 0px -12% 0px'});
+  for(const id of ['top','countdown','card','schedule','how','pricing','faq'])stageObserver.observe($(id));
+}
+document.addEventListener('visibilitychange',refreshArena);
+addEventListener('ua:motion',refreshArena);
+arenaMedia.addEventListener('change',refreshArena);
+new MutationObserver(refreshArena).observe($('player'),{attributes:true,attributeFilter:['class']});
+addEventListener('load',refreshArena,{once:true});
 observe(document.querySelectorAll('.rv'));
 
 const hdr=$('hdr');
@@ -1208,6 +2020,80 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 $('yr').textContent=new Date().getFullYear();
 tickClock();setInterval(tickClock,1000);
 
+// Keep the poster out of the live room, including when a stream starts early.
+(()=>{
+ const walk=$('walk'), event=upcoming()[0], motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const hide=()=>{walk.hidden=true};
+ if(event && Date.now()<event.f.getTime()-900000){
+   const [a,b]=event.h.split(/ vs /i);
+   $('redName').textContent=a;
+   if(b){
+     const vs=document.createElement('em');vs.textContent='VS';
+     $('whiteName').append(vs,b);
+   }
+   $('walkEvent').textContent=event.n+'  /  Watch party';
+   $('walkDate').textContent=fD.format(event.f)+' · '+fT.format(event.f);
+   $('walkCity').textContent=event.c||event.v.split(', ').pop();
+   const sync=()=>{
+     $('walkClock').textContent=$('heroCd').textContent;
+     if(Date.now()>=event.f.getTime()-900000){hide();clearInterval(timer)}
+   };
+   const timer=setInterval(sync,1000);
+   walk.hidden=false;sync();
+   addEventListener('ua:live',()=>{hide();clearInterval(timer)},{once:true});
+ }
+ const fit=()=>{
+   const title=walk.querySelector('.walk-title');
+   title.style.fontSize='';
+   if(!title.offsetWidth)return;
+   let ratio=1;
+   for(const span of title.children){
+     span.style.whiteSpace='nowrap';
+     ratio=Math.min(ratio,span.clientWidth/span.scrollWidth);
+   }
+   if(ratio<1)title.style.fontSize=parseFloat(getComputedStyle(title).fontSize)*ratio*.97+'px';
+ };
+ fit();document.fonts.ready.then(fit);
+ const links=[...document.querySelectorAll('nav a:not(.btn)')];
+ const portrait=$('portrait');
+ let queued=false;
+ function draw(){
+   queued=false;
+   const height=walk.offsetHeight;
+   if(height && scrollY<height+innerHeight){
+     const progress=motion.matches||document.documentElement.classList.contains('quiet')?0:Math.min(1,scrollY/height);
+     portrait.style.setProperty('--drift',progress*height*.24+'px');
+     portrait.style.setProperty('--zoom',1+progress*.13);
+   }
+   $('hdr').style.setProperty('--read',scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
+   $('sticky').classList.toggle('past',$('player').getBoundingClientRect().bottom<=0);
+   for(const link of links){
+     const r=document.querySelector(link.hash).getBoundingClientRect();
+     link.classList.toggle('current',r.top<=125 && r.bottom>125);
+   }
+ }
+ function queue(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+ addEventListener('scroll',queue,{passive:true});
+ addEventListener('resize',()=>{fit();queue()});motion.addEventListener('change',queue);addEventListener('ua:motion',queue);draw();
+ for(const btn of document.querySelectorAll('.deck button')){
+   btn.onclick=()=>{const card=$('sched').querySelector('.ev');if(card)$('sched').scrollBy({left:Number(btn.dataset.dir)*(card.offsetWidth+12),behavior:motion.matches||document.documentElement.classList.contains('quiet')?'instant':'smooth'})};
+ }
+ // Compare age, height and reach in matching units. Stance is qualitative.
+ for(const row of document.querySelectorAll('.tape .tr')){
+   const values=[...row.querySelectorAll('b')].map(el=>{
+     const parts=el.textContent.match(/^(\d+)(?:'(\d+))?"?$/);
+     return parts && (parts[2]?12*Number(parts[1])+Number(parts[2]):Number(parts[1]));
+   });
+   if(values.length!==2||!values.every(Boolean))continue;
+   for(const value of values){
+     const line=document.createElement('s');line.setAttribute('aria-hidden','true');
+     line.style.setProperty('--fill',value/Math.max(...values));row.append(line);
+   }
+ }
+})();
+
+// Public schedule data for optional page interactions.
+window.partySchedule={upcoming,fD,LIVE_FOR};
 /* ================= live player, free preview and paywall ================= */
 {
 const CONFIG={
@@ -1465,6 +2351,368 @@ else{prevT.textContent=fmt(CONFIG.previewSeconds-used);ring.style.strokeDashoffs
 offPanel();setInterval(offPanel,1000);last=performance.now();setInterval(tick,250);
 }
 }
+</script>
+<script>// Only runs after the player has initialised. Optional features cannot block checkout.
+(()=>{
+ const {upcoming,fD,LIVE_FOR}=window.partySchedule;
+ const $=id=>document.getElementById(id);
+ function saveFile(blob,name){
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(blob);link.download=name;
+   document.body.append(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ }
+ function scheduleUI(){
+   const deck=$('sched'),buttons=document.querySelectorAll('.deck button'), counter=$('positionText');
+   const utc=date=>new Date(date).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+   const escapeICS=text=>text.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+   function fold(line){
+     let out='',length=0;
+     const encoder=new TextEncoder();
+     for(const char of line){
+       const bytes=encoder.encode(char).length;
+       if(length+bytes>74){out+='\r\n ';length=1}
+       out+=char;length+=bytes;
+     }
+     return out;
+   }
+   function calendar(event){
+     const start=event.f.getTime()-15*60000;
+     const end=event.st?Date.parse(event.st.at(-1)[1]):event.f.getTime()+LIVE_FOR;
+     const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UFC Access//Fan watch parties//EN','CALSCALE:GREGORIAN',
+       'BEGIN:VEVENT','UID:'+utc(event.f)+'@ufcaccess.com','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(start),'DTEND:'+utc(end),
+       'SUMMARY:'+escapeICS(event.n+' watch party · '+event.h),'LOCATION:https://ufcaccess.com/',
+       'DESCRIPTION:'+escapeICS('The room opens 15 minutes before the first fight. Live commentary and group chat only. Watch the fights on your own service. End time is approximate.'),
+       'URL:https://ufcaccess.com/','END:VEVENT','END:VCALENDAR',''];
+     saveFile(new Blob([lines.map(fold).join('\r\n')],{type:'text/calendar;charset=utf-8'}),'UFC-Access-'+event.first.slice(0,10)+'.ics');
+   }
+   function progress(){
+     const cards=[...deck.querySelectorAll('.ev')];
+     const max=deck.scrollWidth-deck.clientWidth;
+     const visible=cards.filter(card=>{
+       const r=card.getBoundingClientRect(),parent=deck.getBoundingClientRect();
+       return r.left>=parent.left-2 && r.right<=parent.right+2;
+     }).map(card=>cards.indexOf(card)+1);
+     buttons[0].disabled=deck.scrollLeft<2;
+     buttons[1].disabled=deck.scrollLeft>=max-2;
+     const text=visible.length?(visible.length===1?visible[0]:visible[0]+'–'+visible.at(-1))+' / '+cards.length:'';
+     if(counter.textContent!==String(text))counter.textContent=text;
+   }
+   function decorate(){
+     const events=upcoming();
+     deck.querySelectorAll('.ev').forEach((card,i)=>{
+       if(card.querySelector('.save-time')||!events[i])return;
+       const event=events[i],btn=document.createElement('button');
+       btn.type='button';btn.className='save-time';btn.textContent='Add to calendar';
+       btn.setAttribute('aria-label','Add '+event.h+' watch party to calendar, '+fD.format(event.f));
+       btn.onclick=()=>calendar(event);
+       card.append(btn);
+     });
+     document.querySelector('.deck').hidden=!events.length;
+     progress();
+   }
+   decorate();
+   new MutationObserver(decorate).observe(deck,{childList:true});
+   deck.addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);
+   $('nextCalendar').onclick=()=>{const e=upcoming()[0];if(e)calendar(e)};
+ }
+ function navigation(){
+   const menu=$('navMenu'),nav=$('siteNav'),header=$('hdr');
+   const close=()=>{header.classList.remove('expanded');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')};
+   menu.onclick=()=>{
+     if(header.classList.contains('expanded')){close();return}
+     header.classList.add('expanded');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close navigation');
+   };
+   nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+   document.addEventListener('click',e=>{if(!e.target.closest('#hdr')||e.target.closest('.logo'))close()});
+   document.addEventListener('focusin',e=>{if(!header.contains(e.target))close()});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('expanded')){close();menu.focus()}});
+   matchMedia('(max-width:900px)').addEventListener('change',close);
+   const motion=$('motion'),root=document.documentElement;
+   const system=matchMedia('(prefers-reduced-motion: reduce)');
+   function apply(){
+     const paused=system.matches||root.classList.contains('quiet');
+     motion.hidden=system.matches;
+     motion.setAttribute('aria-pressed',String(paused));
+     motion.title=paused?'Resume effects':'Pause effects';
+     motion.setAttribute('aria-label',motion.title);
+     dispatchEvent(new Event('ua:motion'));
+   }
+   motion.onclick=()=>{
+     root.classList.toggle('quiet');
+     try{localStorage.setItem('ua_quiet',root.classList.contains('quiet')?'1':'0')}catch{}
+     apply();
+   };
+   system.addEventListener('change',apply);apply();
+ }
+ function timeline(){
+   const section=$('walk');
+   const intro=section.querySelector('.walk-copy');
+   const glow=$('glow');
+   let frame=0;
+   const move=e=>{
+     if(frame||!section.offsetHeight||scrollY>section.offsetHeight||document.documentElement.classList.contains('quiet')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+     frame=requestAnimationFrame(()=>{
+       frame=0;const bounds=section.getBoundingClientRect();
+       glow.style.translate=(e.clientX-bounds.width*.72)*.2+'px '+(e.clientY-bounds.top-bounds.height*.55)*.2+'px';
+     });
+   };
+   if(matchMedia('(hover:hover) and (pointer:fine)').matches)section.addEventListener('pointermove',move,{passive:true});
+   const wall=$('wall');
+   const sync=()=>{
+     const locked=$('player').classList.contains('locked');
+     wall.inert=!locked;
+     wall.setAttribute('aria-hidden',String(!locked));
+     document.documentElement.classList.toggle('streaming',$('player').classList.contains('is-live'));
+   };
+   new MutationObserver(sync).observe($('player'),{attributes:true,attributeFilter:['class']});sync();
+ }
+ function arrival(){
+   const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false});
+   let lastEvent;
+   function show(){
+     const event=upcoming()[0];
+     if(!event){$('arrival').hidden=true;return}
+     if(event===lastEvent)return;
+     lastEvent=event;
+     for(const [key,t] of [['Doors',new Date(event.f.getTime()-900000)],['First',event.f],['Main',event.m]]){
+       $('time'+key).textContent=t?clock.format(t):'TBC';
+       $('day'+key).textContent=t?fD.format(t):'Pending';
+     }
+     if(event.first!==$('card').dataset.first){
+       const link=document.querySelector('.walk-links a:last-child');
+       link.href='#schedule';link.firstChild.textContent='Schedule ';
+       $('card').classList.add('pending');
+       $('cardUpdate').hidden=false;
+       $('picks').hidden=$('pickFilters').hidden=true;
+       $('card').querySelector('.kick').textContent=event.n;
+     }
+   }
+   show();
+   new MutationObserver(show).observe($('sched'),{childList:true});
+ }
+// An optional personal score sheet. Scores and predictions are independent.
+function judgeDesk(){
+ const event=upcoming()[0];
+ const bouts=[...$('card').querySelectorAll('.bout')].map(row=>[...row.querySelectorAll('.f')].map(button=>button.firstChild.textContent.trim()));
+ if(event?.first!==$('card').dataset.first||!bouts.length)return;
+ const choice=$('matchChoice'),desk=$('desk'),options=['10–8','10–9','10–10','9–10','8–10'];
+ const series=[...desk.querySelectorAll('[data-rounds]')];
+ const rows=$('rounds');
+ const storageKey='ua_judge_'+event.first;
+ let rounds=3,scores=[],fighters=[],memory={},stored=true;
+ try{
+   const parsed=JSON.parse(localStorage.getItem(storageKey));
+   if(parsed && typeof parsed==='object'&&!Array.isArray(parsed))memory=parsed;
+ }catch{stored=false}
+ const key=()=>fighters.join(' / ');
+ for(const [i,names] of bouts.entries())choice.add(new Option(names.join(' vs '),String(i)));
+ function update(){
+   const lines=scores.slice(0,rounds).filter(Boolean);
+   let red=0,blue=0;
+   for(const score of lines){
+     const [a,b]=score.split('–').map(Number);red+=a;blue+=b;
+   }
+   $('totalA').textContent=lines.length?red:'–';$('totalB').textContent=lines.length?blue:'–';
+   const lead=red===blue?'Level':fighters[red>blue?0:1]+' ahead';
+   $('judgeLine').textContent=lines.length?lead+' · '+lines.length+' / '+rounds+' scored':'Choose a score to start.';
+   $('scoreCopy').disabled=!lines.length;
+   $('scoreCopy').textContent='Copy score';$('scoreText').hidden=true;
+   rows.querySelectorAll('[data-score]').forEach(btn=>btn.setAttribute('aria-pressed',String(scores[Number(btn.dataset.i)]===btn.dataset.score)));
+   series.forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.rounds)===rounds)));
+   $('scoreNote').textContent='Tap a score for each completed round. Tap again to clear it. '+(stored?'These are your own scores, saved on this device.':'Device storage unavailable. Copy your score before leaving.');
+ }
+ function save(){
+   memory[key()]={rounds,scores};
+   try{localStorage.setItem(storageKey,JSON.stringify(memory))}catch{stored=false}
+   update();
+ }
+ function render(){
+   rows.replaceChildren();
+   for(let i=0;i<rounds;i++){
+     const row=document.createElement('div'),label=document.createElement('span');
+     row.setAttribute('role','group');row.setAttribute('aria-label','Round '+(i+1));
+     label.textContent='R'+(i+1);
+     row.append(label);
+     for(const value of options){
+       const button=document.createElement('button');
+       button.type='button';button.dataset.i=i;button.dataset.score=value;button.textContent=value;
+       const [a,b]=value.split('–');
+       button.setAttribute('aria-label',fighters[0]+' '+a+', '+fighters[1]+' '+b);
+       button.onclick=()=>{scores[i]=scores[i]===value?null:value;save()};
+       row.append(button);
+     }
+     rows.append(row);
+   }
+   update();
+ }
+ function select(){
+   fighters=bouts[Number(choice.value)];
+   const previous=memory[key()]||{};
+   rounds=[3,5].includes(previous.rounds)?previous.rounds:(choice.value==='0'?5:3);
+   scores=Array.from({length:5},(_,i)=>options.includes(previous.scores?.[i])?previous.scores[i]:null);
+   $('scoreNameA').textContent=fighters[0];$('scoreNameB').textContent=fighters[1];render();
+ }
+ $('judge').hidden=false;$('scoreLink').hidden=false;
+ choice.onchange=select;
+ for(const button of series)button.onclick=()=>{rounds=Number(button.dataset.rounds);render();save()};
+ function toggle(open){
+   if(open&&!fighters.length)select();
+   desk.hidden=!open;
+   $('judgeOpen').setAttribute('aria-expanded',String(open));
+   $('judgeOpen').textContent=open?'Close scorecard':'Score a fight';
+ }
+ $('judgeOpen').onclick=()=>toggle(desk.hidden);
+ $('scoreLink').onclick=()=>toggle(true);
+ $('scoreCopy').onclick=async()=>{
+   const summary=scores.slice(0,rounds).map((s,i)=>s?'R'+(i+1)+' '+s:'').filter(Boolean);
+   const text=['My scorecard · '+event.n,fighters.join(' vs '),$('totalA').textContent+'–'+$('totalB').textContent,summary.join(' · '),'https://ufcaccess.com/#judge'].join('\n');
+   try{await navigator.clipboard.writeText(text);$('scoreCopy').textContent='Copied'}
+   catch{const input=$('scoreText');input.value=text;input.hidden=false;input.focus();input.select()}
+ };
+ if(location.hash==='#judge')toggle(true);
+}
+// Predictions are saved against a matchup, so late replacements can't inherit a pick.
+function fightPicks(){
+  const event=upcoming()[0], card=$('card'), groups=[...card.querySelectorAll('.bouts')];
+  const list=[...card.querySelectorAll('.bout')].map(row=>{
+    const fighters=[...row.querySelectorAll('.f')];
+    const names=fighters.map(el=>el.firstChild.textContent.trim());
+    return {row,fighters,names,key:names.slice().sort().join(' / '),main:row.parentNode.id==='bouts'};
+  }).filter(match=>match.names.length===2);
+  if(!event || !list.length || event.first!==card.dataset.first){
+    card.classList.add('pending');
+    $('cardUpdate').hidden=false;
+    card.querySelector('.kick').textContent=event?event.n:'Fight night';
+    return;
+  }
+  const storageKey='ua_picks_'+event.first;
+  let stored={},persistent=true;
+  try{stored=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{persistent=false}
+  let filter='all';
+  const count=$('pickCount'), meter=$('pickMeter'), slip=$('slip');
+  const end=card.querySelector('.pick-end');
+  groups.at(-1).after(end);
+  $('picks').hidden=$('pickFilters').hidden=false;
+  meter.max=list.length;
+  const chosen=()=>list.filter(match=>match.winner);
+  function update(){
+    const total=chosen().length;
+    meter.value=total;
+    count.textContent=total+' / '+list.length+' picked';
+    $('pickReview').disabled=!total;
+    $('pickEnd').textContent='View my picks ('+total+')';
+    end.hidden=!total;
+    if(!persistent)$('pickHint').textContent='Tap a fighter to pick them. Storage is unavailable, so save an image before leaving this page.';
+    for(const match of list){
+      match.row.hidden=filter==='main'&&!match.main || filter==='open'&&!!match.winner;
+      match.fighters.forEach((button,i)=>button.setAttribute('aria-pressed',String(match.winner===match.names[i])));
+    }
+    groups.forEach(group=>{
+      group.hidden=!group.querySelector('.bout:not([hidden])');
+      if(group.previousElementSibling?.classList.contains('stage-h'))group.previousElementSibling.hidden=group.hidden;
+    });
+    $('picksComplete').hidden=!(filter==='open' && total===list.length);
+  }
+  list.forEach(match=>{
+    if(match.names.includes(stored[match.key]))match.winner=stored[match.key];
+    match.fighters=match.fighters.map((label,i)=>{
+      const button=document.createElement('button');
+      button.type='button';button.className='f';
+      button.append(...label.childNodes);
+      button.setAttribute('aria-label','Pick '+match.names[i]+' against '+match.names[1-i]);
+      label.replaceWith(button);
+      button.onclick=()=>{
+        match.winner=match.winner===match.names[i]?null:match.names[i];
+        try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(chosen().map(m=>[m.key,m.winner]))))}
+        catch{persistent=false}
+        update();
+        if(match.row.hidden){
+          const next=list.slice(list.indexOf(match)+1).find(m=>!m.row.hidden)||list.find(m=>!m.row.hidden);
+          (next?.fighters[0]||$('pickEnd')).focus({preventScroll:true});
+        }
+      };
+      return button;
+    });
+  });
+  for(const button of $('pickFilters').children)button.onclick=()=>{
+    filter=button.dataset.filter;
+    for(const other of $('pickFilters').children)other.setAttribute('aria-pressed',String(other===button));
+    update();
+  };
+  update();
+  const heading=event.n+' · '+fD.format(event.f);
+  function review(){
+    $('slipEvent').textContent=heading+' · '+chosen().length+' of '+list.length;
+    $('pickStatus').textContent='';
+    $('copyFallback').hidden=true;
+    $('slipList').replaceChildren(...chosen().map(m=>{
+      const li=document.createElement('li'),opponent=document.createElement('small');
+      opponent.textContent='vs '+m.names.find(n=>n!==m.winner);
+      li.append(m.winner,opponent);return li;
+    }));
+    slip.showModal();slip.scrollTop=0;
+  }
+  $('pickReview').onclick=$('pickEnd').onclick=review;
+  $('closePicks').onclick=$('editSlip').onclick=()=>slip.close();
+  $('copySlip').onclick=async()=>{
+    const message=['My picks · '+heading,...chosen().map(m=>m.winner+' over '+m.names.find(n=>n!==m.winner)),'https://ufcaccess.com/#card'].join('\n');
+    try{await navigator.clipboard.writeText(message);$('pickStatus').textContent='Picks copied.'}
+    catch{const field=$('copyFallback');field.hidden=false;field.value=message;field.focus();field.select();$('pickStatus').textContent='Select and copy your picks below.'}
+  };
+  $('exportSlip').onclick=async()=>{
+    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),picks=chosen();
+    canvas.width=1080;canvas.height=1920;
+    const grad=ctx.createLinearGradient(0,0,800,1600);
+    grad.addColorStop(0,'#450914');grad.addColorStop(.33,'#100f14');grad.addColorStop(1,'#08090b');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1920);
+    ctx.strokeStyle='#ffffff0d';ctx.lineWidth=3;
+    for(let i=-2000;i<3200;i+=78){
+      ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i-1920,1920);ctx.stroke();
+    }
+    await document.fonts.ready;
+    function type(text,x,y,size,col,max=944,align='left',family='Oswald'){
+      ctx.textAlign=align;ctx.fillStyle=col;ctx.font=size+'px '+family+',sans-serif';
+      ctx.fillText(text,x,y,max);
+    }
+    ctx.fillStyle='#ff253c';ctx.fillRect(68,102,12,44);
+    type('UFC ACCESS',100,142,44,'#fff');
+    type(fD.format(event.f).toUpperCase(),1012,140,38,'#fff',400,'right');
+    type('MY FIGHT PICKS',62,295,126,'#fff');
+    type(event.n.toUpperCase()+'   /   '+event.h.toUpperCase(),70,374,46,'#ff6070');
+    const pitch=Math.min(187,1290/picks.length),start=445;
+    picks.forEach((match,i)=>{
+      const y=start+i*pitch;
+      ctx.fillStyle=i%2?'#15161bea':'#202126eb';ctx.fillRect(68,y,944,pitch-4);
+      const base=y+pitch*.5+15;
+      type(String(list.indexOf(match)+1).padStart(2,'0'),90,base,33,'#ff5867',75);
+      type(match.winner.toUpperCase(),173,base,Math.min(60,pitch*.46),'#fafafa',488);
+      type('vs '+match.names.find(n=>n!==match.winner),987,base,31,'#c7c9d0',285,'right','Arial');
+    });
+    if(picks.length<6){
+      const y=470+picks.length*pitch;
+      ctx.save();ctx.beginPath();ctx.rect(68,y,944,1700-y);ctx.clip();ctx.translate(546,(1700+y)/2);ctx.rotate(Math.PI/8);
+      for(let r=95;r<780;r+=34){
+        ctx.beginPath();for(let j=0;j<8;j++)ctx.lineTo(Math.cos(j*Math.PI/4)*r,Math.sin(j*Math.PI/4)*r);
+        ctx.closePath();ctx.lineWidth=4;ctx.strokeStyle='#ec233637';ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.fillStyle='#ed203b';ctx.fillRect(68,1780,944,4);
+    type('UFCACCESS.COM',68,1855,46,'#fff');
+    type(picks.length+' / '+list.length+'  PICKS',1012,1855,38,'#ced0d5',380,'right');
+    canvas.toBlob(blob=>{
+      if(!blob){$('pickStatus').textContent='Image unavailable. Try Copy picks.';return}
+      saveFile(blob,'Fight-picks-'+event.first.slice(0,10)+'.png');
+      $('pickStatus').textContent='Image ready. Check your downloads.';
+    },'image/png');
+  };
+}
+
+ for(const setup of [navigation,timeline,scheduleUI,arrival,fightPicks,judgeDesk]){
+   try{setup()}catch(error){console.warn(setup.name,error)}
+ }
+})();
 </script>
 </body>
 </html>
