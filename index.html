@@ -551,6 +551,7 @@ body.has-sticky footer{padding-bottom:84px}
           <div class="w-spin" aria-hidden="true"></div>
           <div class="t" id="offT">--:--:--</div>
           <p id="offP">Your free 60-second preview starts the moment we go live. Keep this page open.</p>
+          <a class="w-off-btn" id="offBox" href="/boxing" hidden>Watch on Boxing Access <b aria-hidden="true">→</b></a>
           <div class="w-off-acts" id="offActs" hidden>
             <button type="button" class="w-off-btn" id="offRemind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Remind me</button>
             <button type="button" class="w-off-btn ghost" id="offShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Invite a mate</button>
@@ -2213,6 +2214,7 @@ window.partySchedule={upcoming,fD,LIVE_FOR};
 const CONFIG={
   price:'£2',
   previewSeconds:60,
+  streamPaused:true,   // UFC page only: true hides the live stream here and points visitors to Boxing Access
   highlightPlaybackId:'',   // optional: a Mux playback ID of a past watch-party clip, shown between fight nights
   paymentLink:'https://buy.stripe.com/9B69AS1Uw3JY1Yu8j128803',
   monthlyLink:'https://buy.stripe.com/cNi7sK56I6Wa0Uq1UD28802',   // £5/month subscription
@@ -2324,6 +2326,10 @@ function tick(){
 function offPanel(){
   if(live)return;
   const now=Date.now(),off=$('off'),ms=opens-now;
+  if(CONFIG.streamPaused){
+    $('offK').textContent='Tonight\'s stream is on';$('offT').textContent='Boxing Access';$('offT').className='t soon';off.classList.add('soon');
+    $('offP').textContent='The UFC party room is closed for now. The live watch party is running on Boxing Access.';
+    $('offBox').hidden=false;const a=$('offActs');if(a)a.hidden=true;const sp=off.querySelector('.w-spin');if(sp)sp.style.display='none';return}
   if(now>=evEnd){$('offK').textContent='That\'s a wrap';$('offT').textContent='See you next time';$('offT').className='t soon';off.classList.remove('soon');
     $('offP').textContent='This watch party has finished. Check the schedule below for the next fight night.';return}
   if(now>=showEnd){$('offK').textContent='Back in a moment';off.classList.add('soon');$('offT').className='t soon';$('offT').textContent='Stay on this page';
@@ -2366,7 +2372,7 @@ function offPanel(){
     track('share_clicked',{where:'between_weeks'});
     try{if(navigator.share){await navigator.share(data);return}await navigator.clipboard.writeText(data.url);note.textContent='Link copied. Send it to your mates.';note.hidden=false}catch(e){}
   });
-  const upd=()=>{acts.hidden=live||(ev.f.getTime()-Date.now()<3*3600e3)};
+  const upd=()=>{acts.hidden=CONFIG.streamPaused||live||(ev.f.getTime()-Date.now()<3*3600e3)};
   upd();setInterval(upd,30e3);
 })();
 let mux=null,muxBorn=0,lastPlay=0;
@@ -2400,7 +2406,10 @@ function makeMux(){
   m.addEventListener('error',()=>{if(m===mux){playing=false;if(live)stall(true)}});
   m.addEventListener('ended',()=>{if(m===mux){playing=false;if(live)stall(true)}});
 }
-if(CONFIG.muxPlaybackId){
+if(CONFIG.streamPaused){
+  // no stream on this page for now
+  $('feed').remove();
+}else if(CONFIG.muxPlaybackId){
   const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@mux/mux-player@3.1.0/dist/mux-player.js';document.head.appendChild(sc);
   $('feed').remove();makeMux();
   setInterval(()=>{
