@@ -305,6 +305,7 @@ nav .btn{min-height:44px;padding:0 20px;color:#fff;font-size:16px}
       <a href="#how">How it works</a>
       <a href="#pricing">Passes</a>
       <a href="#faq">FAQ</a>
+      <a href="/boxing" class="nav-sister">Boxing Access</a>
       <a class="btn" href="#top">Party room</a>
     </nav>
   </div>
@@ -960,6 +961,19 @@ body.has-sticky footer{padding-bottom:84px}
 .note{color:var(--mute);font-size:14px;margin-top:18px}
 @media(max-width:700px){.plans{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="sec sister" id="sister" aria-labelledby="sisterTitle">
+  <div class="wrap">
+    <a class="sister-card rv" href="/boxing">
+      <span class="sister-tag">New</span>
+      <div class="sister-copy">
+        <div class="kick">Boxing Access</div>
+        <h2 id="sisterTitle">Boxing nights, same party</h2>
+        <p>The same live commentary and group chat for the biggest boxing nights. Your monthly pass covers both.</p>
+      </div>
+      <span class="sister-go">Go to Boxing Access <b aria-hidden="true">→</b></span>
+    </a>
+  </div>
+</section>
 <section class="sec" id="pricing">
   <div class="wrap">
     <div class="rv">
@@ -981,7 +995,7 @@ body.has-sticky footer{padding-bottom:84px}
         <h3>Monthly</h3>
         <div class="price">£5<small>per month</small></div>
         <p class="fx" data-gbp="5" data-per="a month" hidden></p>
-        <ul><li>Every UFC watch party that month</li><li>Numbered events and Fight Nights</li><li>Live party chat</li><li>About 4 fight nights, cheaper than paying each time</li><li>Cancel any time</li></ul>
+        <ul><li>Every UFC and boxing watch party that month</li><li>Numbered events, Fight Nights and Boxing Access</li><li>Live party chat</li><li>About 4 fight nights, cheaper than paying each time</li><li>Cancel any time</li></ul>
         <a class="btn monthLink" href="#">Go monthly · £5</a>
         <p class="plan-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout by Stripe · Apple Pay · Google Pay · Card</p>
       </div>
@@ -1099,6 +1113,17 @@ body:has(#walk:not([hidden])):not(:has(#player:is(.paid,.locked,.is-live))) .w-s
 #sched h3{font-size:27px;line-height:1.2}
 .plan{border-top:4px solid var(--red);background:linear-gradient(130deg,#39131a,#121216 55%)}
 .plan.best{background:linear-gradient(130deg,#393023,#121216 60%);border-color:var(--gold)}
+.nav-sister{color:#f2c14e!important}
+.sister .sister-card{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px 32px;padding:clamp(26px,4vw,44px);border:1px solid #f2c14e55;border-radius:6px;color:inherit;text-decoration:none;overflow:hidden;
+  background:radial-gradient(ellipse at 85% 20%,#f2c14e30,transparent 55%),repeating-linear-gradient(180deg,transparent 0 70%,#e3262d40 70% 71%,transparent 71% 80%,#ffffff26 80% 81%,transparent 81% 90%,#2f5fd640 90% 91%,transparent 91%),#120c0d}
+.sister .kick{color:#f2c14e}
+.sister h2{margin:0 0 10px}
+.sister p{margin:0;max-width:560px;color:var(--mute)}
+.sister-tag{position:absolute;top:16px;right:16px;padding:4px 10px;border-radius:999px;background:#f2c14e;color:#140c06;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.sister-go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;background:#f2c14e;color:#140c06;font:700 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.sister-card:hover .sister-go b{transform:translateX(4px)}.sister-go b{transition:transform .2s}
+.sister-card:focus-visible{outline:3px solid #f2c14e;outline-offset:4px}
+@media(max-width:700px){.sister .sister-card{grid-template-columns:1fr}.sister-go{justify-self:start}}
 .plan-safe{display:flex;align-items:center;justify-content:center;gap:7px;margin:16px 0 0;padding-top:14px;border-top:1px dashed #ffffff40;font-size:14px;color:#ffffffb3;text-align:center}.plan-safe svg{flex:none;width:14px;height:14px}
 @media(max-width:760px){
 #walk .wrap{min-height:max(670px,94svh);padding-top:95px}
@@ -2127,7 +2152,7 @@ tickClock();setInterval(tickClock,1000);
    if(ratio<1)title.style.fontSize=parseFloat(getComputedStyle(title).fontSize)*ratio*.97+'px';
  };
  fit();document.fonts.ready.then(fit);
- const links=[...document.querySelectorAll('nav a:not(.btn)')];
+ const links=[...document.querySelectorAll('nav a[href^="#"]:not(.btn)')].filter(a=>a.hash.length>1);
  const portrait=$('portrait');
  let queued=false;
  function draw(){
