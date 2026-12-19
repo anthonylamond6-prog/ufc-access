@@ -1612,6 +1612,22 @@ const EV=[
  {n:'UFC Fight Night',h:'Main event to be announced',v:'Meta APEX, Las Vegas',first:'2027-02-27T22:00:00Z',main:'2027-02-28T01:00:00Z'}
 ].map(e=>({...e,f:new Date(e.first),m:e.main?new Date(e.main):null}));
 const LIVE_FOR=7*3600e3;
+/*FRONT-PAGE-SWITCH*/
+// The front page follows what's on: while a boxing night is on and no UFC event is,
+// ufcaccess.com opens Boxing Access. Set FRONT_PAGE to 'ufc' or 'boxing' to force one.
+{
+  const FRONT_PAGE='auto';
+  const BOX_NIGHTS=/*boxing-nights*/[["2026-12-19T17:00:00Z","2026-12-20T04:00:00Z"],["2027-01-09T23:00:00Z","2027-01-10T06:00:00Z"],["2027-01-23T17:00:00Z","2027-01-24T00:00:00Z"],["2027-01-30T17:00:00Z","2027-01-31T00:00:00Z"],["2027-02-28T00:00:00Z","2027-02-28T07:00:00Z"]]/*end*/;
+  const q=new URLSearchParams(location.search),before=2*3600e3,now=Date.now();
+  let stay=false;try{if(q.has('ufc'))sessionStorage.setItem('ua_front','ufc');stay=sessionStorage.getItem('ua_front')==='ufc'}catch(e){stay=q.has('ufc')}
+  const on=(a,b)=>now>=a-before&&now<=b;
+  const ufcOn=EV.some(e=>{const end=e.st?new Date(e.st[e.st.length-1][1]).getTime():e.f.getTime()+LIVE_FOR;return on(e.f.getTime(),end)});
+  const boxOn=BOX_NIGHTS.some(([a,b])=>on(Date.parse(a),Date.parse(b)));
+  const go=FRONT_PAGE==='boxing'||(FRONT_PAGE==='auto'&&boxOn&&!ufcOn);
+  // never move someone coming back from a UFC checkout, or who chose the UFC page
+  if(go&&!stay&&!q.has('session_id')&&location.pathname==='/'){location.replace('/boxing'+location.hash)}
+}
+/*END-FRONT-PAGE-SWITCH*/
 const tz={timeZone:'Europe/London'};
 const fD=new Intl.DateTimeFormat('en-GB',{...tz,weekday:'short',day:'numeric',month:'short'});
 const fT=new Intl.DateTimeFormat('en-GB',{...tz,hour:'2-digit',minute:'2-digit',hour12:false});
@@ -2229,6 +2245,7 @@ const hasPass=()=>{const p=Number(store.get(KEY_PASS));return !!p&&Date.now()<p}
 let used=Number(store.get(KEY_USED)||0),live=false,playing=false,last=performance.now();
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const paid=()=>player.classList.contains('paid');
+const freeNight=()=>!!ev.free&&Date.now()<evEnd;
 
 document.querySelectorAll('.payLink').forEach(a=>{a.href=CONFIG.paymentLink;a.addEventListener('click',()=>{$('payNote').textContent='Opening secure Stripe checkout…';track('checkout_opened',{plan:'night',auto:false,button:(a.textContent||'').trim().slice(0,40)})})});
 $('payBtn').textContent='Pay '+CONFIG.price+' to watch live';$('price').textContent=CONFIG.price;
@@ -2250,6 +2267,7 @@ function setPaid(){
   openChat();
   player.classList.remove('locked');player.classList.add('paid');bar.classList.add('paid');
   const until=Number(store.get(KEY_PASS))||evEnd;
+  if(!hasPass()&&freeNight()){$('barOkT').textContent=`Free tonight, on us. Enjoy the fights and the chat.`;if(mux)try{mux.play()}catch(e){}return}
   $('barOkT').textContent=store.get('ua_plan')==='monthly'?`Monthly pass active. Every fight night on this device until ${fD.format(new Date(until))}`:`You're in for the whole night, however late it runs. Unlocked on this device until ${fD.format(new Date(until))}, ${fT.format(new Date(until))}`;
   if(mux)try{mux.play()}catch(e){}
 }
@@ -2476,7 +2494,7 @@ $('shareBtn').addEventListener('click',async()=>{track('share_clicked');
   try{await navigator.clipboard.writeText(url);$('shareT').textContent='Link copied'}catch(e){$('shareT').textContent=url}
   setTimeout(()=>{$('shareT').textContent='Share with a mate'},2500);
 });
-if(hasPass())setPaid();
+if(hasPass()||freeNight()){setPaid();if(freeNight())track('free_night_open')}
 else if(used>=CONFIG.previewSeconds){prevT.textContent='0:00';ring.style.strokeDashoffset='75.4';lock()}
 else{prevT.textContent=fmt(CONFIG.previewSeconds-used);ring.style.strokeDashoffset=String(75.4*used/CONFIG.previewSeconds)}
 offPanel();setInterval(offPanel,1000);last=performance.now();setInterval(tick,250);

@@ -306,7 +306,7 @@ nav .btn{min-height:44px;padding:0 20px;color:#fff;font-size:16px}
       <a href="#how">How it works</a>
       <a href="#pricing">Passes</a>
       <a href="#faq">FAQ</a>
-      <a href="/" class="nav-sister">UFC Access</a>
+      <a href="/?ufc" class="nav-sister">UFC Access</a>
       <a class="btn" href="#top">Party room</a>
     </nav>
   </div>
@@ -530,7 +530,7 @@ body.has-sticky footer{padding-bottom:84px}
         <div>
           <div class="tag" id="heroTag"><i aria-hidden="true"></i><span>Boxing Night · Sat 19 Dec · Belfast</span></div>
           <h1 class="poster"><span class="pn" id="heroA">Cacace</span><span class="pvs" id="heroVs">vs</span><span class="pn" id="heroB">Ball</span></h1>
-          <p class="belt" id="heroBelt"><b>WBA super featherweight</b> · plus Haney vs Paro</p>
+          <p class="belt" id="heroBelt"><b>Free tonight</b> · WBA super featherweight · plus Haney vs Paro</p>
         </div>
         <div class="hcd"><span id="heroCdL">First fight in</span><b id="heroCd">--:--:--</b><small id="heroWhen">Sat 19 Dec · 17:00 UK time</small></div>
       </div>
@@ -938,7 +938,7 @@ body.has-sticky footer{padding-bottom:84px}
 </style>
 <section class="sec sister" id="sister" aria-labelledby="sisterTitle">
   <div class="wrap">
-    <a class="sister-card rv" href="/">
+    <a class="sister-card rv" href="/?ufc">
       <span class="sister-tag">Also on</span>
       <div class="sister-copy">
         <div class="kick">UFC Access</div>
@@ -1578,7 +1578,7 @@ main>.ticker{position:relative}
 <script>
 {
 const EV=[
- {n:'Boxing Night',h:'Cacace vs Ball',v:'Belfast and San Francisco',c:'Belfast',belt:'<b>WBA super featherweight</b> · plus Haney vs Paro',first:'2026-12-19T17:00:00Z',main:'2026-12-19T23:00:00Z',st:[['Belfast: Cacace vs Ball','2026-12-19T17:00:00Z'],['San Francisco: Haney vs Paro','2026-12-19T23:00:00Z'],['End','2026-12-20T04:00:00Z']]},
+ {n:'Boxing Night',h:'Cacace vs Ball',v:'Belfast and San Francisco',c:'Belfast',free:true,belt:'<b>Free tonight</b> · WBA super featherweight · plus Haney vs Paro',first:'2026-12-19T17:00:00Z',main:'2026-12-19T23:00:00Z',st:[['Belfast: Cacace vs Ball','2026-12-19T17:00:00Z'],['San Francisco: Haney vs Paro','2026-12-19T23:00:00Z'],['End','2026-12-20T04:00:00Z']]},
  {n:'Boxing Night',h:'Serrano vs Falzon',v:'Coliseo de Puerto Rico, San Juan',first:'2027-01-09T23:00:00Z',main:null},
  {n:'Boxing Night',h:'Bank vs Alimkhanuly',v:'Horsens, Denmark',first:'2027-01-23T17:00:00Z',main:null},
  {n:'Boxing Night',h:'Dubois vs Parker',v:'Co-op Live, Manchester',first:'2027-01-30T17:00:00Z',main:null},
@@ -2202,6 +2202,7 @@ const hasPass=()=>{const p=Number(store.get(KEY_PASS));return !!p&&Date.now()<p}
 let used=Number(store.get(KEY_USED)||0),live=false,playing=false,last=performance.now();
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const paid=()=>player.classList.contains('paid');
+const freeNight=()=>!!ev.free&&Date.now()<evEnd;
 
 document.querySelectorAll('.payLink').forEach(a=>{a.href=CONFIG.paymentLink;a.addEventListener('click',()=>{$('payNote').textContent='Opening secure Stripe checkout…';track('checkout_opened',{plan:'night',auto:false,button:(a.textContent||'').trim().slice(0,40)})})});
 $('payBtn').textContent='Pay '+CONFIG.price+' to watch live';$('price').textContent=CONFIG.price;
@@ -2223,6 +2224,7 @@ function setPaid(){
   openChat();
   player.classList.remove('locked');player.classList.add('paid');bar.classList.add('paid');
   const until=Number(store.get(KEY_PASS))||evEnd;
+  if(!hasPass()&&freeNight()){$('barOkT').textContent=`Free tonight, on us. Enjoy the fights and the chat.`;if(mux)try{mux.play()}catch(e){}return}
   $('barOkT').textContent=store.get('ua_plan')==='monthly'?`Monthly pass active. Every fight night on this device until ${fD.format(new Date(until))}`:`You're in for the whole night, however late it runs. Unlocked on this device until ${fD.format(new Date(until))}, ${fT.format(new Date(until))}`;
   if(mux)try{mux.play()}catch(e){}
 }
@@ -2449,7 +2451,7 @@ $('shareBtn').addEventListener('click',async()=>{track('share_clicked');
   try{await navigator.clipboard.writeText(url);$('shareT').textContent='Link copied'}catch(e){$('shareT').textContent=url}
   setTimeout(()=>{$('shareT').textContent='Share with a mate'},2500);
 });
-if(hasPass())setPaid();
+if(hasPass()||freeNight()){setPaid();if(freeNight())track('free_night_open')}
 else if(used>=CONFIG.previewSeconds){prevT.textContent='0:00';ring.style.strokeDashoffset='75.4';lock()}
 else{prevT.textContent=fmt(CONFIG.previewSeconds-used);ring.style.strokeDashoffset=String(75.4*used/CONFIG.previewSeconds)}
 offPanel();setInterval(offPanel,1000);last=performance.now();setInterval(tick,250);
