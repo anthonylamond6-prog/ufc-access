@@ -197,63 +197,9 @@ main .cta h2{max-width:7em;font-size:clamp(58px,7vw,106px)}
 main .cta p{max-width:min(420px,44vw);margin:19px 0 30px}
 main .cta .btn{background:#ce1429;color:white}
 @media(max-width:760px){main .cta{background-size:cover,auto 78vw;background-position:center,74% top;background-color:#07080b;background-image:linear-gradient(0deg,#07080b calc(100% - 77vw),transparent calc(100% - 38vw)),var(--bell);padding:56vw 0 56px}main .cta p{max-width:360px}}
-</style><style>
-/* access-code lock in front of the whole site */
-#gate{display:none}
-html.gated,html.gated body{overflow:hidden!important;height:100%}
-html.gated #gate{display:flex;position:fixed;inset:0;z-index:2147483000;align-items:center;justify-content:center;padding:24px;
-  background:radial-gradient(ellipse at 50% 0%,rgba(227,38,45,.35),transparent 60%),#07070a;color:#fff;font-family:'Barlow Condensed',Arial,sans-serif}
-#gate form{width:100%;max-width:340px;text-align:center}
-#gate h1{font:700 44px/1 'Anton','Barlow Condensed',Impact,sans-serif;letter-spacing:.04em;margin:0 0 6px}
-#gate h1 span{color:#e3262d}
-#gate p{margin:0 0 18px;font-size:18px;color:rgba(255,255,255,.75)}
-#gate label{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
-#gateIn{width:100%;box-sizing:border-box;font:700 34px/1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.5em;text-align:center;padding:14px 10px 14px 24px;
-  border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;outline:none}
-#gateIn:focus{border-color:#e3262d;box-shadow:0 0 0 4px rgba(227,38,45,.3)}
-#gate button{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:12px;background:#e3262d;color:#fff;font:700 20px/1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-#gate button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#gateErr{min-height:24px;margin:12px 0 0!important;color:#ff8a8f!important;font-size:17px!important}
-@media (prefers-reduced-motion:no-preference){#gate form.shake{animation:gshake .35s}}
-@keyframes gshake{25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-6px)}}
-</style>
-<script>
-// show the lock straight away, before anything paints, unless this device already entered the code
-(function(){var ok=false;try{ok=localStorage.getItem('ua_gate')==='09aca50d'}catch(e){}if(!ok)document.documentElement.classList.add('gated')})();
-window.uaGated=function(){return document.documentElement.classList.contains('gated')};
-</script>
+</style><script>window.uaGated=function(){return false};</script>
 </head>
 <body>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
-  <form id="gateF" autocomplete="off" novalidate>
-    <h1 id="gateT">BOXING <span>ACCESS</span></h1>
-    <p>Enter your access code to get in.</p>
-    <label for="gateIn">Access code</label>
-    <input id="gateIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" required>
-    <button type="submit">Enter</button>
-    <p id="gateErr" role="alert" aria-live="assertive"></p>
-  </form>
-</div>
-<script>
-(function(){
-  var H='09aca50d';
-  function hash(s){var h=0x811c9dc5;s='ufcaccess:'+s;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
-  var f=document.getElementById('gateF'),inp=document.getElementById('gateIn'),err=document.getElementById('gateErr');
-  if(window.uaGated())setTimeout(function(){try{inp.focus()}catch(e){}},50);
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=(inp.value||'').replace(/\s+/g,'');
-    if(hash(v)===H){
-      try{localStorage.setItem('ua_gate',H)}catch(x){}
-      document.documentElement.classList.remove('gated');
-      dispatchEvent(new Event('ua:unlocked'));
-    }else{
-      err.textContent=v?'Wrong code. Try again.':'Type the code first.';
-      inp.value='';inp.focus();f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');
-    }
-  });
-})();
-</script>
 <div class="stage" id="stage" aria-hidden="true">
   <div class="oct-bg">
     <svg viewBox="0 0 100 100">

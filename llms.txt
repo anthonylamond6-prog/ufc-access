@@ -12,7 +12,6 @@ UFC Access is not affiliated with, endorsed by or connected to the UFC, any boxi
 - **Monthly pass:** £5 a month. It covers every UFC Access and Boxing Access watch party, renews monthly and can be cancelled at any time.
 - **Free preview:** the first 60 seconds of each live show are free on every device.
 - **Payment:** secure checkout by Stripe, with Apple Pay, Google Pay and card. Visitors outside the UK see an approximate price in their own currency, and Stripe can charge in local currency.
-- **Access code:** the site currently asks visitors for an access code before showing anything. The code is shared by the host on the UFC Access social channels.
 - **How joining works:** after paying, Stripe returns the buyer to the site and the device is remembered. Use the same browser and device to join.
 - **Some nights are free:** the host sometimes makes a whole night free, and the site says "Free tonight" when that happens.
 
@@ -45,7 +44,7 @@ These are the start times of each broadcast or show. Only fights confirmed by tw
 ## FAQ
 
 - **Do you show the fights?** No. You watch the fights on your own TV or streaming subscription, and the watch party runs alongside them.
-- **How do I get in?** Enter the access code, watch the free 60 seconds, then buy a pass. Stripe sends you back to the site after payment.
+- **How do I get in?** Open the site when the show is live, watch the free 60 seconds, then buy a pass. Stripe sends you back to the site after payment.
 - **Which events do you cover?** Every UFC event, from numbered cards to Fight Nights, and the biggest boxing nights: world title fights and the best British and Irish cards.
 - **Can I cancel the monthly pass?** Yes, at any time. You keep access until the end of the month you've paid for.
 - **Is it affiliated with the UFC or any promoter?** No. It's an independent fan watch party.
