@@ -1,0 +1,56 @@
+# UFC Access
+
+> UFC Access is an independent, fan-run online watch party for UFC and big boxing nights. It is a live stream of the host's own commentary and reactions plus a group chat, running alongside the fights. It does not show any fight footage: viewers watch the fights on their own TV or streaming subscription. Each fight night has a 60-second free preview, then a £2 pass for the whole night, or £5 a month for every UFC and boxing party.
+
+UFC Access is not affiliated with, endorsed by or connected to the UFC, any boxing promoter, broadcaster or sanctioning body. The site is UK-based and prices are in pounds sterling. Times on the site are UK time.
+
+## Key facts
+
+- **What you get:** live fan commentary from the host, plus a group chat with everyone watching. It runs from the early prelims or undercard to the main event.
+- **What you don't get:** fight footage or broadcast audio. Bring your own broadcast, for example UFC Fight Pass, TNT Sports or DAZN, depending on the event.
+- **Fight-night pass:** £2. It unlocks the stream and chat on one device until midday (UK) the day after the show.
+- **Monthly pass:** £5 a month. It covers every UFC Access and Boxing Access watch party, renews monthly and can be cancelled at any time.
+- **Free preview:** the first 60 seconds of each live show are free on every device.
+- **Payment:** secure checkout by Stripe, with Apple Pay, Google Pay and card. Visitors outside the UK see an approximate price in their own currency, and Stripe can charge in local currency.
+- **Access code:** the site currently asks visitors for an access code before showing anything. The code is shared by the host on the UFC Access social channels.
+- **How joining works:** after paying, Stripe returns the buyer to the site and the device is remembered. Use the same browser and device to join.
+- **Some nights are free:** the host sometimes makes a whole night free, and the site says "Free tonight" when that happens.
+
+## Pages
+
+- [UFC Access (home)](https://ufcaccess.com/): the UFC watch party, with the live party room, the next event's fight card, the upcoming schedule, how it works, passes and FAQ. While a boxing night is on and no UFC event is, the home page opens Boxing Access instead.
+- [Boxing Access](https://ufcaccess.com/boxing): the same watch party for big boxing nights, with the same stream, chat and monthly pass, a boxing schedule and fight card, and its own £2 fight-night pass.
+
+## Upcoming UFC watch parties
+
+Party rooms open 15 minutes before the first fight. Times are UK and come from the official schedule, and they can change.
+
+- Sat 16 Jan 2027, from 22:00: UFC Fight Night, Rodriguez vs Garcia, Dallas
+- Sat 23 Jan 2027, from 22:00: UFC Fight Night, Brady vs Bonfim, Las Vegas
+- Sat 30 Jan 2027, from 22:00: UFC 336, Van vs Kape, Toronto
+- Sat 6 Feb 2027, from 22:00: UFC Fight Night, Salkilld vs Saint Denis, Sydney
+- Sat 13 Feb 2027, from 20:00: UFC Fight Night, Pyfer vs Nickal, Cleveland
+- Sat 20 Feb 2027, from 22:00: UFC 337, Strickland vs Imavov 2, Orlando
+- Sat 27 Feb 2027, from 22:00: UFC Fight Night, main event to be announced, Las Vegas
+
+## Upcoming Boxing Access watch parties
+
+These are the start times of each broadcast or show. Only fights confirmed by two sources are listed.
+
+- Sat 9 Jan 2027, from 23:00: Serrano vs Falzon, San Juan, Puerto Rico
+- Sat 23 Jan 2027, from 17:00: Bank vs Alimkhanuly, Horsens, Denmark
+- Sat 30 Jan 2027, from 17:00: Dubois vs Parker, Co-op Live, Manchester
+- Sun 28 Feb 2027, from 00:00: Ennis vs Kelly, State Farm Arena, Atlanta
+
+## FAQ
+
+- **Do you show the fights?** No. You watch the fights on your own TV or streaming subscription, and the watch party runs alongside them.
+- **How do I get in?** Enter the access code, watch the free 60 seconds, then buy a pass. Stripe sends you back to the site after payment.
+- **Which events do you cover?** Every UFC event, from numbered cards to Fight Nights, and the biggest boxing nights: world title fights and the best British and Irish cards.
+- **Can I cancel the monthly pass?** Yes, at any time. You keep access until the end of the month you've paid for.
+- **Is it affiliated with the UFC or any promoter?** No. It's an independent fan watch party.
+
+## Optional
+
+- [Share image (UFC)](https://ufcaccess.com/img/share.jpg)
+- [Share image (Boxing)](https://ufcaccess.com/img/share-boxing.jpg)
